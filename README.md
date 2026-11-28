@@ -1,6 +1,6 @@
 # TASTE-SPACE // Hybrid Vector Retrieval Engine
 
-**Live Demo:** [https://your-vercel-url.vercel.app](https://your-vercel-url.vercel.app)
+**Live Demo:** [https://taste-space-rho.vercel.app](https://taste-space-rho.vercel.app)
 
 A zero-cold-start, neuro-symbolic recommendation and retrieval engine that separates **deterministic constraint guardrails** from **4D vector similarity ranking**. Demonstrated across two distinct domains—**01 Scent Chemist** (fragrance + lotion layering) and **02 Book Concierge** (hobby-to-pacing discovery)—powered by a single, shared mathematical core.
 
