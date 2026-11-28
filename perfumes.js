@@ -72,9 +72,10 @@ if (typeof module !== 'undefined') {
 }
 
 if (typeof document !== 'undefined') {
-  var SIZE = 460, PAD = 56;
-  function px(v) { return PAD + v * (SIZE - 2 * PAD); }
-  function py(v) { return SIZE - PAD - v * (SIZE - 2 * PAD); }
+  var SIZE = 560, PAD = 64;
+  var AXIS_MAX = 0.8;  // data tops out near 0.8, so the axes zoom to 0 - 0.8
+  function px(v) { return PAD + (v / AXIS_MAX) * (SIZE - 2 * PAD); }
+  function py(v) { return SIZE - PAD - (v / AXIS_MAX) * (SIZE - 2 * PAD); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function quadrant(p, xs, ys) {
     var warm = p.x >= xs, bright = p.y >= ys;
@@ -86,12 +87,32 @@ if (typeof document !== 'undefined') {
 
   fetch('perfumes.json').then(function (r) { return r.json(); }).then(function (data) {
     var rated = data.perfumes.map(place);
-    var points = data.perfumes.concat(data.unrated || []).map(place);
+    var points = data.perfumes.concat(data.unrated || []).map(place).map(function (p, i) {
+      p.n = i + 1; return p;
+    });
     var lovedC = centre(rated.filter(isLoved));
     var dislikedC = centre(rated.filter(isDisliked));
     var check = leaveOneOut(rated);
     var xInput = document.getElementById('xsplit');
     var yInput = document.getElementById('ysplit');
+    xInput.max = AXIS_MAX; yInput.max = AXIS_MAX;
+    xInput.value = AXIS_MAX / 2; yInput.value = AXIS_MAX / 2;
+
+    // Offsets for perfumes that share the same position, so their dots don't hide each other.
+    var groups = {};
+    points.forEach(function (p) {
+      var k = p.x.toFixed(3) + ',' + p.y.toFixed(3);
+      (groups[k] = groups[k] || []).push(p);
+    });
+    points.forEach(function (p) {
+      var g = groups[p.x.toFixed(3) + ',' + p.y.toFixed(3)];
+      var idx = g.indexOf(p);
+      p.dx = 0; p.dy = 0;
+      if (g.length > 1) {
+        var a = (2 * Math.PI * idx) / g.length;
+        p.dx = Math.cos(a) * 9; p.dy = Math.sin(a) * 9;
+      }
+    });
 
     function draw() {
       var xs = parseFloat(xInput.value), ys = parseFloat(yInput.value);
@@ -104,39 +125,34 @@ if (typeof document !== 'undefined') {
         '<rect x="' + PAD + '" y="' + PAD + '" width="' + (SIZE - 2 * PAD) + '" height="' + (SIZE - 2 * PAD) + '" fill="none" stroke="#111"/>';
 
       var quads =
-        '<text x="' + (PAD + 6) + '" y="' + (PAD + 14) + '" font-size="10" font-family="monospace" fill="#777">Q2 BRIGHT ONLY</text>' +
-        '<text x="' + (SIZE - PAD - 6) + '" y="' + (PAD + 14) + '" text-anchor="end" font-size="10" font-family="monospace" fill="#777">Q1 WARM + BRIGHT</text>' +
-        '<text x="' + (PAD + 6) + '" y="' + (SIZE - PAD - 6) + '" font-size="10" font-family="monospace" fill="#777">Q3 NEITHER</text>' +
-        '<text x="' + (SIZE - PAD - 6) + '" y="' + (SIZE - PAD - 6) + '" text-anchor="end" font-size="10" font-family="monospace" fill="#777">Q4 WARM ONLY</text>';
+        '<text x="' + (PAD + 8) + '" y="' + (PAD + 16) + '" font-size="11" font-family="monospace" fill="#555">Q2 BRIGHT ONLY</text>' +
+        '<text x="' + (SIZE - PAD - 8) + '" y="' + (PAD + 16) + '" text-anchor="end" font-size="11" font-family="monospace" fill="#555">Q1 WARM + BRIGHT</text>' +
+        '<text x="' + (PAD + 8) + '" y="' + (SIZE - PAD - 8) + '" font-size="11" font-family="monospace" fill="#555">Q3 NEITHER</text>' +
+        '<text x="' + (SIZE - PAD - 8) + '" y="' + (SIZE - PAD - 8) + '" text-anchor="end" font-size="11" font-family="monospace" fill="#555">Q4 WARM ONLY</text>';
 
-      var axes =
-        '<text x="' + (SIZE / 2) + '" y="' + (SIZE - 14) + '" text-anchor="middle" font-size="11" font-family="monospace" fill="#111">X: WARM NOTES →</text>' +
-        '<text transform="translate(16 ' + (SIZE / 2) + ') rotate(-90)" text-anchor="middle" font-size="11" font-family="monospace" fill="#111">Y: BRIGHT NOTES →</text>' +
-        '<text x="' + PAD + '" y="' + (SIZE - PAD + 16) + '" font-size="9" font-family="monospace" fill="#777">0.0</text>' +
-        '<text x="' + (SIZE - PAD) + '" y="' + (SIZE - PAD + 16) + '" text-anchor="end" font-size="9" font-family="monospace" fill="#777">1.0</text>' +
-        '<text x="' + (PAD - 8) + '" y="' + (SIZE - PAD) + '" text-anchor="end" font-size="9" font-family="monospace" fill="#777">0.0</text>' +
-        '<text x="' + (PAD - 8) + '" y="' + (PAD + 4) + '" text-anchor="end" font-size="9" font-family="monospace" fill="#777">1.0</text>';
-
-      var order = points.map(function (p, i) { return { i: i, cy: py(p.y) }; })
-        .sort(function (a, b) { return a.cy - b.cy; });
-      var labelY = {}, prev = -Infinity;
-      order.forEach(function (o) {
-        var ly = Math.max(o.cy + 4, prev + 15);
-        labelY[o.i] = ly; prev = ly;
+      var ticks = '';
+      [0, 0.2, 0.4, 0.6, 0.8].forEach(function (t) {
+        ticks +=
+          '<text x="' + px(t) + '" y="' + (SIZE - PAD + 18) + '" text-anchor="middle" font-size="10" font-family="monospace" fill="#555">' + t.toFixed(1) + '</text>' +
+          '<text x="' + (PAD - 10) + '" y="' + (py(t) + 3) + '" text-anchor="end" font-size="10" font-family="monospace" fill="#555">' + t.toFixed(1) + '</text>';
       });
 
-      var dots = points.map(function (p, i) {
-        var cx = px(p.x), cy = py(p.y);
+      var axes = ticks +
+        '<text x="' + (SIZE / 2) + '" y="' + (SIZE - 14) + '" text-anchor="middle" font-size="12" font-family="monospace" fill="#111">X: WARM NOTE SHARE →</text>' +
+        '<text transform="translate(18 ' + (SIZE / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" font-family="monospace" fill="#111">Y: BRIGHT NOTE SHARE →</text>';
+
+      var dots = points.map(function (p) {
+        var cx = px(p.x) + p.dx, cy = py(p.y) + p.dy;
         var unrated = !isLoved(p) && !isDisliked(p);
         var fill = isLoved(p) ? '#111111' : 'none';
-        var stroke = isDisliked(p) ? '#b00020' : (unrated ? '#aaaaaa' : '#111111');
-        return '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6"/>' +
-          '<text x="' + (cx + 8) + '" y="' + labelY[i] + '" font-size="9" font-family="monospace" fill="' + (unrated ? '#999999' : '#111111') + '">' + esc(p.name) + '</text>';
+        var stroke = isDisliked(p) ? '#b00020' : (unrated ? '#999999' : '#111111');
+        return '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6"/>' +
+          '<text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" font-size="9" font-family="monospace" fill="' + (unrated ? '#777777' : '#111111') + '">' + p.n + '</text>';
       }).join('');
 
       var centres = '';
-      if (lovedC) centres += '<text x="' + px(lovedC.x) + '" y="' + (py(lovedC.y) - 9) + '" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#111111">+ LOVED</text>';
-      if (dislikedC) centres += '<text x="' + px(dislikedC.x) + '" y="' + (py(dislikedC.y) - 9) + '" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#b00020">x DISLIKED</text>';
+      if (lovedC) centres += '<text x="' + px(lovedC.x) + '" y="' + (py(lovedC.y) + 22) + '" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#111111">+ LOVED</text>';
+      if (dislikedC) centres += '<text x="' + px(dislikedC.x) + '" y="' + (py(dislikedC.y) + 22) + '" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#b00020">x DISLIKED</text>';
 
       document.getElementById('chart').innerHTML =
         '<svg viewBox="0 0 ' + SIZE + ' ' + SIZE + '" width="100%" xmlns="http://www.w3.org/2000/svg">' +
@@ -147,19 +163,17 @@ if (typeof document !== 'undefined') {
         var q = quadrant(p, xs, ys);
         counts[q] = (counts[q] || 0) + 1;
         return { p: p, q: q };
-      }).sort(function (a, b) { return a.q < b.q ? -1 : a.q > b.q ? 1 : a.p.name.localeCompare(b.p.name); });
+      });
 
-      document.getElementById('counts').textContent = Object.keys(counts).sort().map(function (k) {
-        return k + ': ' + counts[k];
-      }).join('   ');
+      document.getElementById('counts').textContent = ['Q1 WARM + BRIGHT', 'Q2 BRIGHT ONLY', 'Q3 NEITHER', 'Q4 WARM ONLY']
+        .map(function (k) { return k + ': ' + (counts[k] || 0); }).join('   ');
 
       document.getElementById('table').innerHTML =
-        '<table style="width:100%; border-collapse: collapse; font-size: 10px;">' +
-        '<tr style="border-bottom: 1px solid #111; text-align: left;"><th>ITEM</th><th>STATUS</th><th>WARM (x)</th><th>BRIGHT (y)</th><th>QUADRANT</th></tr>' +
+        '<table style="width:100%; border-collapse: collapse; font-size: 11px;">' +
+        '<tr style="border-bottom: 1px solid #111; text-align: left;"><th>#</th><th>ITEM</th><th>STATUS</th><th>WARM</th><th>BRIGHT</th><th>QUADRANT</th></tr>' +
         rows.map(function (r) {
           var p = r.p;
-          var status = p.rating === 'unrated' ? 'unrated' : p.rating;
-          return '<tr style="border-bottom: 1px solid #eee;"><td>' + esc(p.name) + '</td><td>' + status +
+          return '<tr style="border-bottom: 1px solid #eee;"><td>' + p.n + '</td><td>' + esc(p.name) + '</td><td>' + p.rating +
             '</td><td>' + p.x.toFixed(2) + '</td><td>' + p.y.toFixed(2) + '</td><td>' + r.q + '</td></tr>';
         }).join('') + '</table>';
     }
