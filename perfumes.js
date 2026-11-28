@@ -190,8 +190,16 @@ if (typeof document !== 'undefined') {
     document.getElementById('centres').textContent = lovedC && dislikedC
       ? 'LOVED CENTRE: (' + lovedC.x.toFixed(2) + ', ' + lovedC.y.toFixed(2) + ')   DISLIKED CENTRE: (' + dislikedC.x.toFixed(2) + ', ' + dislikedC.y.toFixed(2) + ')'
       : '';
+    var nLoved = rated.filter(isLoved).length, nDisliked = rated.filter(isDisliked).length;
+    var baseline = Math.max(nLoved, nDisliked);
     document.getElementById('summary').textContent =
-      'LEAVE-ONE-OUT: ' + check.correct + ' / ' + check.tested + ' RATED PERFUMES LAND NEAREST THEIR OWN GROUP CENTRE. CHANCE LEVEL IS ABOUT 6 / 12. THIS SHOWS HOW THE NOTES SPLIT, NOT A PREDICTION.';
+      'CHECK: EACH RATED PERFUME WAS HIDDEN IN TURN AND PLACED NEAR THE LOVED OR DISLIKED GROUP. ' +
+      'CORRECT: ' + check.correct + ' / ' + check.tested + '. ' +
+      'GUESSING THE MAJORITY GROUP EVERY TIME GETS ' + baseline + ' / ' + check.tested + '. ' +
+      (check.correct <= baseline
+        ? 'THE NOTE MAP DOES NOT SEPARATE LOVED FROM DISLIKED PERFUMES BETTER THAN THAT BASELINE. '
+        : 'THE NOTE MAP BEATS THAT BASELINE, BUT WITH ONLY ' + check.tested + ' PERFUMES THIS IS WEAK EVIDENCE. ') +
+      'THIS DESCRIBES THE CURRENT DATA. IT IS NOT A PREDICTION.';
     document.getElementById('count').textContent = rated.length + ' RATED / ' + (data.unrated || []).length + ' UNRATED';
     draw();
   });
