@@ -69,13 +69,20 @@ function render() {
 
 // Math Step 4: 2D SVG Coordinate Projection
 function renderPlot(items, topThree, qx, qy) {
-  const topIds = new Set(topThree.map(i => i.id));
+  const rankMap = new Map(topThree.map((item, idx) => [item.id, `0${idx + 1}`]));
+
   document.getElementById("catalog-dots").innerHTML = items
     .map(item => {
       const cx = item.vector[0] * 100;
       const cy = -item.vector[1] * 100;
-      const isTop = topIds.has(item.id);
-      return `<circle cx="${cx}" cy="${cy}" r="${isTop ? 4 : 2.5}" fill="${isTop ? "#111111" : "#a3a3a3"}" />`;
+      const rankLabel = rankMap.get(item.id);
+      const isTop = Boolean(rankLabel);
+
+      const dot = `<circle cx="${cx}" cy="${cy}" r="${isTop ? 4 : 2.5}" fill="${isTop ? "#111111" : "#a3a3a3"}" />`;
+      const text = isTop
+        ? `<text x="${cx + 6}" y="${cy + 2.5}" font-size="7" font-family="monospace" font-weight="700" fill="#111111">${rankLabel}</text>`
+        : "";
+      return dot + text;
     })
     .join("");
 
