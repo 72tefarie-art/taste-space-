@@ -73,12 +73,13 @@ if (typeof module !== 'undefined') {
 
 if (typeof document !== 'undefined') {
   var SIZE = 560, PAD = 64;
-  var AXIS_MAX = 0.8;  // data tops out near 0.8, so the axes zoom to 0 - 0.8
+  var AXIS_MAX = 0.8;   // data tops out near 0.8, so the axes zoom to 0 - 0.8
+  var MID = 0.4;        // quadrant lines stay fixed at the middle of the zoomed range
   function px(v) { return PAD + (v / AXIS_MAX) * (SIZE - 2 * PAD); }
   function py(v) { return SIZE - PAD - (v / AXIS_MAX) * (SIZE - 2 * PAD); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  function quadrant(p, xs, ys) {
-    var warm = p.x >= xs, bright = p.y >= ys;
+  function quadrant(x, y) {
+    var warm = x >= MID, bright = y >= MID;
     if (warm && bright) return 'Q1 WARM + BRIGHT';
     if (!warm && bright) return 'Q2 BRIGHT ONLY';
     if (!warm && !bright) return 'Q3 NEITHER';
@@ -96,9 +97,9 @@ if (typeof document !== 'undefined') {
     var xInput = document.getElementById('xsplit');
     var yInput = document.getElementById('ysplit');
     xInput.max = AXIS_MAX; yInput.max = AXIS_MAX;
-    xInput.value = AXIS_MAX / 2; yInput.value = AXIS_MAX / 2;
+    xInput.value = MID; yInput.value = MID;
 
-    // Offsets for perfumes that share the same position, so their dots don't hide each other.
+    // Offset perfumes that share a position so their dots don't hide each other.
     var groups = {};
     points.forEach(function (p) {
       var k = p.x.toFixed(3) + ',' + p.y.toFixed(3);
@@ -115,14 +116,15 @@ if (typeof document !== 'undefined') {
     });
 
     function draw() {
-      var xs = parseFloat(xInput.value), ys = parseFloat(yInput.value);
-      document.getElementById('xval').textContent = xs.toFixed(2);
-      document.getElementById('split-vector').textContent = '[ ' + xs.toFixed(2) + ', ' + ys.toFixed(2) + ' ]';
-      document.getElementById('yval').textContent = ys.toFixed(2);
+      var tx = parseFloat(xInput.value), ty = parseFloat(yInput.value);
+      document.getElementById('xval').textContent = tx.toFixed(2);
+      document.getElementById('yval').textContent = ty.toFixed(2);
+      document.getElementById('query-vector').textContent = '[ ' + tx.toFixed(2) + ', ' + ty.toFixed(2) + ' ]';
+      document.getElementById('query-quadrant').textContent = quadrant(tx, ty);
 
       var grid =
-        '<line x1="' + px(xs) + '" y1="' + PAD + '" x2="' + px(xs) + '" y2="' + (SIZE - PAD) + '" stroke="#888" stroke-dasharray="4 4"/>' +
-        '<line x1="' + PAD + '" y1="' + py(ys) + '" x2="' + (SIZE - PAD) + '" y2="' + py(ys) + '" stroke="#888" stroke-dasharray="4 4"/>' +
+        '<line x1="' + px(MID) + '" y1="' + PAD + '" x2="' + px(MID) + '" y2="' + (SIZE - PAD) + '" stroke="#888" stroke-dasharray="4 4"/>' +
+        '<line x1="' + PAD + '" y1="' + py(MID) + '" x2="' + (SIZE - PAD) + '" y2="' + py(MID) + '" stroke="#888" stroke-dasharray="4 4"/>' +
         '<rect x="' + PAD + '" y="' + PAD + '" width="' + (SIZE - 2 * PAD) + '" height="' + (SIZE - 2 * PAD) + '" fill="none" stroke="#111"/>';
 
       var quads =
@@ -151,31 +153,34 @@ if (typeof document !== 'undefined') {
           '<text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" font-size="9" font-family="monospace" fill="' + (unrated ? '#777777' : '#111111') + '">' + p.n + '</text>';
       }).join('');
 
+      // Query target: crosshair at the slider position, like the main page.
+      var qx = px(tx), qy = py(ty);
+      var target =
+        '<line x1="' + (qx - 12) + '" y1="' + qy + '" x2="' + (qx + 12) + '" y2="' + qy + '" stroke="#0044cc" stroke-width="1.5"/>' +
+        '<line x1="' + qx + '" y1="' + (qy - 12) + '" x2="' + qx + '" y2="' + (qy + 12) + '" stroke="#0044cc" stroke-width="1.5"/>' +
+        '<circle cx="' + qx + '" cy="' + qy + '" r="3" fill="#0044cc"/>' +
+        '<text x="' + (qx + 14) + '" y="' + (qy - 10) + '" font-size="10" font-family="monospace" font-weight="700" fill="#0044cc">QUERY</text>';
+
       var centres = '';
       if (lovedC) centres += '<text x="' + px(lovedC.x) + '" y="' + (py(lovedC.y) + 22) + '" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#111111">+ LOVED</text>';
       if (dislikedC) centres += '<text x="' + px(dislikedC.x) + '" y="' + (py(dislikedC.y) + 22) + '" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#b00020">x DISLIKED</text>';
 
       document.getElementById('chart').innerHTML =
         '<svg viewBox="0 0 ' + SIZE + ' ' + SIZE + '" width="100%" xmlns="http://www.w3.org/2000/svg">' +
-        grid + quads + axes + dots + centres + '</svg>';
+        grid + quads + axes + dots + centres + target + '</svg>';
 
-      var counts = {};
       var rows = points.map(function (p) {
-        var q = quadrant(p, xs, ys);
-        counts[q] = (counts[q] || 0) + 1;
-        return { p: p, q: q };
-      });
-
-      document.getElementById('counts').textContent = ['Q1 WARM + BRIGHT', 'Q2 BRIGHT ONLY', 'Q3 NEITHER', 'Q4 WARM ONLY']
-        .map(function (k) { return k + ': ' + (counts[k] || 0); }).join('   ');
+        var d = Math.hypot(p.x - tx, p.y - ty);
+        return { p: p, d: d, q: quadrant(p.x, p.y) };
+      }).sort(function (a, b) { return a.d - b.d; });
 
       document.getElementById('table').innerHTML =
         '<table style="width:100%; border-collapse: collapse; font-size: 11px;">' +
-        '<tr style="border-bottom: 1px solid #111; text-align: left;"><th>#</th><th>ITEM</th><th>STATUS</th><th>WARM</th><th>BRIGHT</th><th>QUADRANT</th></tr>' +
-        rows.map(function (r) {
+        '<tr style="border-bottom: 1px solid #111; text-align: left;"><th>RANK</th><th>#</th><th>ITEM</th><th>STATUS</th><th>WARM</th><th>BRIGHT</th><th>DIST</th><th>QUADRANT</th></tr>' +
+        rows.map(function (r, i) {
           var p = r.p;
-          return '<tr style="border-bottom: 1px solid #eee;"><td>' + p.n + '</td><td>' + esc(p.name) + '</td><td>' + p.rating +
-            '</td><td>' + p.x.toFixed(2) + '</td><td>' + p.y.toFixed(2) + '</td><td>' + r.q + '</td></tr>';
+          return '<tr style="border-bottom: 1px solid #eee;"><td>' + String(i + 1).padStart(2, '0') + '</td><td>' + p.n + '</td><td>' + esc(p.name) +
+            '</td><td>' + p.rating + '</td><td>' + p.x.toFixed(2) + '</td><td>' + p.y.toFixed(2) + '</td><td>' + r.d.toFixed(2) + '</td><td>' + r.q + '</td></tr>';
         }).join('') + '</table>';
     }
 
