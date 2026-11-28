@@ -12,7 +12,7 @@ def tokens(s):
     return re.findall(r'[a-z]+', s.lower())
 docs = {p['name']: tokens(' '.join(flat(p.get('notes', {})))) for p in allp}
 
-ev = json.load(open('eval/draft_queries.json'))
+ev = json.load(open('eval/queries.json'))
 names = list(docs)
 N = len(names)
 df = Counter()
