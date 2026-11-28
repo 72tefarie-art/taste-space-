@@ -117,6 +117,7 @@ if (typeof document !== 'undefined') {
     function draw() {
       var xs = parseFloat(xInput.value), ys = parseFloat(yInput.value);
       document.getElementById('xval').textContent = xs.toFixed(2);
+      document.getElementById('split-vector').textContent = '[ ' + xs.toFixed(2) + ', ' + ys.toFixed(2) + ' ]';
       document.getElementById('yval').textContent = ys.toFixed(2);
 
       var grid =
