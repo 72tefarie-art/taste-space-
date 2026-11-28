@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASTE-SPACE // Hybrid Vector Retrieval Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>TASTE-SPACE // RETRIEVAL ENGINE</h1>
+      <p class="subtitle">Pipeline: Metadata Pre-Filter &rarr; 4D Cosine Similarity &rarr; 2D Coordinate Projection</p>
+    </div>
+    <nav class="mode-switch">
+      <button id="btn-fragrance" class="active" onclick="setMode('fragrance')">[ 01 SCENT CHEMIST ]</button>
+      <button id="btn-books" onclick="setMode('books')">[ 02 BOOK CONCIERGE ]</button>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <section class="panel controls">
+      <div class="telemetry-box">
+        <span class="label">LIVE QUERY VECTOR</span>
+        <code id="query-vector">[ 0.00, 0.00, 0.20, 0.20 ]</code>
+      </div>
+
+      <div class="control-group">
+        <label id="axis-x-label" for="slider-x">X-AXIS</label>
+        <input type="range" id="slider-x" min="-1" max="1" step="0.05" value="0" />
+        <div class="val-readout" id="val-x">0.00</div>
+      </div>
+
+      <div class="control-group">
+        <label id="axis-y-label" for="slider-y">Y-AXIS</label>
+        <input type="range" id="slider-y" min="-1" max="1" step="0.05" value="0" />
+        <div class="val-readout" id="val-y">0.00</div>
+      </div>
+
+      <div class="control-group">
+        <span class="label">HARD EXCLUSION GUARDRAILS (PRE-FILTER)</span>
+        <div id="exclusions-list" class="checkbox-grid"></div>
+      </div>
+
+      <div class="status-footer" id="filter-stats">0 / 0 candidates passed guardrails</div>
+    </section>
+
+    <section class="panel results">
+      <div class="svg-wrapper">
+        <svg id="quadrant-svg" viewBox="-120 -120 240 240">
+          <line x1="-110" y1="0" x2="110" y2="0" class="axis-line" />
+          <line x1="0" y1="-110" x2="0" y2="110" class="axis-line" />
+          <rect x="-110" y="-110" width="220" height="220" class="border-box" />
+          <text id="q-tl" x="-104" y="-96" class="q-label"></text>
+          <text id="q-tr" x="104" y="-96" text-anchor="end" class="q-label"></text>
+          <text id="q-bl" x="-104" y="104" class="q-label"></text>
+          <text id="q-br" x="104" y="104" text-anchor="end" class="q-label"></text>
+          <g id="catalog-dots"></g>
+          <g id="target-crosshair"></g>
+        </svg>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>RANK</th><th>ITEM / PAIR</th><th>cos &theta;</th><th>RATIONALE &amp; TAGS</th></tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="engine.js"></script>
+</body>
+</html>

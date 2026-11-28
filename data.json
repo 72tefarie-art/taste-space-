@@ -1,0 +1,41 @@
+{
+  "fragrance": {
+    "config": {
+      "xLabel": "X-AXIS: AIRY / CITRUS (-1.0) <-> RESINOUS / WOODY (+1.0)",
+      "yLabel": "Y-AXIS: DAYLIGHT / CLEAN (-1.0) <-> NOCTURNAL / SKIN (+1.0)",
+      "quadrants": { "tl": "NOCTURNAL / AIRY", "tr": "NOCTURNAL / HEAVY", "bl": "DAYLIGHT / AIRY", "br": "DAYLIGHT / HEAVY" },
+      "exclusions": [
+        { "id": "ambroxan", "label": "Heavy Ambroxan (Migraine Trigger)" },
+        { "id": "white-floral", "label": "Indolic White Florals" },
+        { "id": "gourmand", "label": "Sweet Vanilla / Gourmand" }
+      ]
+    },
+    "items": [
+      { "id": "f1", "title": "Diptyque Philosykos + Unscented Shea Base", "meta": "Green Fig Leaf / Cedar", "vector": [-0.65, -0.70, 0.72, 0.76], "tags": ["vegan", "migraine-safe"], "rationale": "Crisp green lactonic fig anchored by neutral shea to prevent sharp alcohol projection." },
+      { "id": "f2", "title": "Aesop Hwyl + Hinoki Body Balm", "meta": "Cypress / Smoked Moss / Frankincense", "vector": [0.75, 0.60, 0.80, 0.68], "tags": ["woody", "migraine-safe"], "rationale": "Dry temple smoke tempered by warm hinoki lipids for low-sillage evening wear." },
+      { "id": "f3", "title": "Byredo Blanche + Ceramide Lotion", "meta": "Aldehydes / White Rose / Neroli", "vector": [-0.80, -0.85, 0.84, 0.88], "tags": ["clean", "migraine-safe"], "rationale": "High-clarity soap-and-linen accord stabilized on fragrance-free ceramide cream." },
+      { "id": "f4", "title": "Le Labo Thé Noir 29 + Fig Oil", "meta": "Black Tea / Bay Leaf / Vetiver", "vector": [0.45, 0.80, 0.56, 0.84], "tags": ["nocturnal", "migraine-safe"], "rationale": "Tannic black tea and dry hay warmed on skin without synthetic amber-wood spikes." },
+      { "id": "f5", "title": "Maison Margiela Jazz Club + Vanilla Butter", "meta": "Rum / Tobacco Leaf / Vanilla Bean", "vector": [0.85, 0.75, 0.88, 0.80], "tags": ["gourmand", "boozy"], "rationale": "Dense resinous tobacco amplified by sweet vanilla lipids." },
+      { "id": "f6", "title": "Juliette Has a Gun Not a Perfume", "meta": "Pure Cetalox / Ambroxan", "vector": [-0.20, 0.40, 0.36, 0.52], "tags": ["ambroxan", "minimal"], "rationale": "Single-molecule synthetic ambergris; high trigeminal sharpness for sensitive noses." }
+    ]
+  },
+  "books": {
+    "config": {
+      "xLabel": "X-AXIS: FAST / PLOT-DRIVEN (-1.0) <-> CONTEMPLATIVE / SLOW (+1.0)",
+      "yLabel": "Y-AXIS: COZY / GROUNDED (-1.0) <-> CEREBRAL / SPECULATIVE (+1.0)",
+      "quadrants": { "tl": "CEREBRAL / FAST", "tr": "CEREBRAL / SLOW", "bl": "COZY / FAST", "br": "COZY / SLOW" },
+      "exclusions": [
+        { "id": "slow-burn-romance", "label": "Slow-Burn Romance Subplot" },
+        { "id": "grimdark", "label": "High Violence / Grimdark" },
+        { "id": "cliffhanger", "label": "Unresolved Series Cliffhanger" }
+      ]
+    },
+    "items": [
+      { "id": "b1", "title": "Piranesi — Susanna Clarke", "meta": "Hobby Match: Solo Night Walks / Architecture", "vector": [0.65, 0.80, 0.72, 0.84], "tags": ["standalone", "atmospheric"], "rationale": "Labyrinthine tidal halls and journal-entry pacing suited for quiet late-night reading." },
+      { "id": "b2", "title": "Project Hail Mary — Andy Weir", "meta": "Hobby Match: Tinker / Puzzle Solving", "vector": [-0.85, 0.70, 0.88, 0.76], "tags": ["standalone", "hard-sci-fi"], "rationale": "Rapid engineering problem-solving loops with zero romantic distraction." },
+      { "id": "b3", "title": "Sweet Bean Paste — Durian Sukegawa", "meta": "Hobby Match: Baking / Tea Rituals", "vector": [0.70, -0.75, 0.76, 0.80], "tags": ["standalone", "slice-of-life"], "rationale": "Tactile, sensory focus on dorayaki craft and seasonal patience." },
+      { "id": "b4", "title": "Dark Matter — Blake Crouch", "meta": "Hobby Match: Late-Night Thrillers", "vector": [-0.90, 0.55, 0.92, 0.64], "tags": ["standalone", "high-pacing"], "rationale": "Propulsive multiverse momentum built for single-sitting weekend reading." },
+      { "id": "b5", "title": "A Gentleman in Moscow — Amor Towles", "meta": "Hobby Match: Chess / Vinyl Collecting", "vector": [0.80, -0.45, 0.84, 0.56], "tags": ["standalone", "historical"], "rationale": "Witty, unhurried interior life structured around etiquette, dining, and music." }
+    ]
+  }
+}
