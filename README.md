@@ -2,7 +2,7 @@
 
 **Live Demo:** [https://taste-space-rho.vercel.app](https://taste-space-rho.vercel.app)
 
-> **In Plain English:** Taste-Space is a recommendation tool. You set two mood sliders, and it first removes anything you've ruled out (like a migraine trigger or a plot trope you dislike). Then it ranks the remaining perfumes or books by how closely they match your mood and plots them on a live map.
+> **In Plain English:** Taste-Space is a recommendation tool. You set two mood sliders, and it first removes anything you've ruled out (like a note you personally avoid or a plot trope you dislike). Then it ranks the remaining perfumes or books by how closely they match your mood and plots them on a live map.
 
 A hybrid retrieval engine that combines **deterministic metadata pre-filtering** with **4D cosine similarity ranking**. It runs two demo catalogs—**01 Scent Chemist** (fragrance and lotion layering) and **02 Book Concierge** (hobby-to-pacing discovery)—on the same core code.
 
