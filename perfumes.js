@@ -72,7 +72,8 @@ if (typeof module !== 'undefined') {
 }
 
 if (typeof document !== 'undefined') {
-  var SIZE = 300, PAD = 30;
+  var SIZE = 460, PAD = 56;
+  var MID = 0.5;
   function px(v) { return PAD + v * (SIZE - 2 * PAD); }
   function py(v) { return SIZE - PAD - v * (SIZE - 2 * PAD); }
 
@@ -82,27 +83,54 @@ if (typeof document !== 'undefined') {
     var dislikedC = centre(points.filter(isDisliked));
     var check = leaveOneOut(points);
 
-    var dots = points.map(function (p) {
+    var mid = SIZE / 2;
+    var grid =
+      '<line x1="' + px(MID) + '" y1="' + PAD + '" x2="' + px(MID) + '" y2="' + (SIZE - PAD) + '" stroke="#bbb" stroke-dasharray="4 4"/>' +
+      '<line x1="' + PAD + '" y1="' + py(MID) + '" x2="' + (SIZE - PAD) + '" y2="' + py(MID) + '" stroke="#bbb" stroke-dasharray="4 4"/>' +
+      '<rect x="' + PAD + '" y="' + PAD + '" width="' + (SIZE - 2 * PAD) + '" height="' + (SIZE - 2 * PAD) + '" fill="none" stroke="#999"/>';
+
+    var quads =
+      '<text x="' + (PAD + 6) + '" y="' + (PAD + 14) + '" font-size="10" font-family="monospace" fill="#777">bright, not warm</text>' +
+      '<text x="' + (SIZE - PAD - 6) + '" y="' + (PAD + 14) + '" text-anchor="end" font-size="10" font-family="monospace" fill="#777">warm and bright</text>' +
+      '<text x="' + (PAD + 6) + '" y="' + (SIZE - PAD - 6) + '" font-size="10" font-family="monospace" fill="#777">neither</text>' +
+      '<text x="' + (SIZE - PAD - 6) + '" y="' + (SIZE - PAD - 6) + '" text-anchor="end" font-size="10" font-family="monospace" fill="#777">warm, not bright</text>';
+
+    var axes =
+      '<text x="' + (mid) + '" y="' + (SIZE - 14) + '" text-anchor="middle" font-size="11" font-family="monospace" fill="#333">warm notes →</text>' +
+      '<text x="' + PAD + '" y="' + (SIZE - PAD + 16) + '" font-size="9" font-family="monospace" fill="#777">0</text>' +
+      '<text x="' + (SIZE - PAD) + '" y="' + (SIZE - PAD + 16) + '" text-anchor="end" font-size="9" font-family="monospace" fill="#777">1</text>' +
+      '<text transform="translate(16 ' + mid + ') rotate(-90)" text-anchor="middle" font-size="11" font-family="monospace" fill="#333">bright notes →</text>' +
+      '<text x="' + (PAD - 8) + '" y="' + (SIZE - PAD) + '" text-anchor="end" font-size="9" font-family="monospace" fill="#777">0</text>' +
+      '<text x="' + (PAD - 8) + '" y="' + (PAD + 4) + '" text-anchor="end" font-size="9" font-family="monospace" fill="#777">1</text>';
+
+    // Nudge labels vertically so close points stay readable.
+    var order = points.map(function (p, i) { return { i: i, cx: px(p.x), cy: py(p.y) }; })
+      .sort(function (a, b) { return a.cy - b.cy; });
+    var labelY = {};
+    var prev = -Infinity;
+    order.forEach(function (o) {
+      var ly = Math.max(o.cy + 4, prev + 15);
+      labelY[o.i] = ly;
+      prev = ly;
+    });
+
+    var dots = points.map(function (p, i) {
       var cx = px(p.x), cy = py(p.y);
       var fill = isLoved(p) ? '#111111' : 'none';
       var stroke = isDisliked(p) ? '#b00020' : '#111111';
-      return '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>' +
-        '<text x="' + (cx + 7) + '" y="' + (cy + 3) + '" font-size="8" font-family="monospace" fill="#111111">' + p.name + '</text>';
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.8"/>' +
+        '<text x="' + (cx + 10) + '" y="' + labelY[i] + '" font-size="10" font-family="monospace" fill="#111111">' + p.name + '</text>';
     }).join('');
 
     var centres = '';
-    if (lovedC) centres += '<text x="' + px(lovedC.x) + '" y="' + py(lovedC.y) + '" font-size="12" font-family="monospace" fill="#111111">+ loved</text>';
-    if (dislikedC) centres += '<text x="' + px(dislikedC.x) + '" y="' + py(dislikedC.y) + '" font-size="12" font-family="monospace" fill="#b00020">x disliked</text>';
+    if (lovedC) centres += '<text x="' + px(lovedC.x) + '" y="' + (py(lovedC.y) - 10) + '" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#111111">+ loved centre</text>';
+    if (dislikedC) centres += '<text x="' + px(dislikedC.x) + '" y="' + (py(dislikedC.y) - 10) + '" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#b00020">x disliked centre</text>';
 
     var svg = '<svg viewBox="0 0 ' + SIZE + ' ' + SIZE + '" width="100%" xmlns="http://www.w3.org/2000/svg">' +
-      '<line x1="' + PAD + '" y1="' + (SIZE - PAD) + '" x2="' + (SIZE - PAD) + '" y2="' + (SIZE - PAD) + '" stroke="#999"/>' +
-      '<line x1="' + PAD + '" y1="' + PAD + '" x2="' + PAD + '" y2="' + (SIZE - PAD) + '" stroke="#999"/>' +
-      '<text x="' + (SIZE / 2 - 20) + '" y="' + (SIZE - 8) + '" font-size="10" font-family="monospace" fill="#555">warm notes →</text>' +
-      '<text x="4" y="' + (PAD - 10) + '" font-size="10" font-family="monospace" fill="#555">bright notes ↑</text>' +
-      dots + centres + '</svg>';
+      grid + quads + axes + dots + centres + '</svg>';
 
     var summary = 'Leave-one-out check: ' + check.correct + ' of ' + check.tested +
-      ' rated perfumes land nearest their own group\'s centre. With ' + points.length +
+      " rated perfumes land nearest their own group's centre. With " + points.length +
       ' perfumes, this is a small sample and only shows how the notes split, not a prediction.';
 
     document.getElementById('chart').innerHTML = svg;
