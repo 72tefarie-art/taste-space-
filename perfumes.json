@@ -1602,6 +1602,350 @@
       "rating": "unrated",
       "house": "",
       "source": "owner's tracker export (uploaded list); no rating yet"
+    },
+    {
+      "name": "Trésor Midnight Rose",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Raspberry",
+          "Rose",
+          "Blackcurrant",
+          "Pink Pepper"
+        ],
+        "middle": [
+          "Jasmine",
+          "Peony"
+        ],
+        "base": [
+          "Vanilla",
+          "Musk",
+          "Virginia Cedar"
+        ]
+      }
+    },
+    {
+      "name": "Trésor Midnight Rose La Coquette Limited Edition",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Raspberry",
+          "Rose"
+        ],
+        "middle": [
+          "Cassis",
+          "Peony",
+          "Pink Pepper",
+          "Jasmine"
+        ],
+        "base": [
+          "Musk",
+          "Virginia Cedar",
+          "Vanilla"
+        ]
+      },
+      "_caveat": "Limited edition; notes from one fragrance-database listing."
+    },
+    {
+      "name": "Black Opium Nuit Blanche",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Rice",
+          "Anise",
+          "Pink Pepper"
+        ],
+        "middle": [
+          "Coffee",
+          "Orange Blossom",
+          "Peony",
+          "Coriander"
+        ],
+        "base": [
+          "Vanilla",
+          "Sandalwood",
+          "White Musk"
+        ]
+      }
+    },
+    {
+      "name": "Black Opium Extreme",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Pear",
+          "Mandarin",
+          "Cherry"
+        ],
+        "middle": [
+          "Orange Blossom",
+          "Jasmine"
+        ],
+        "base": [
+          "Coffee",
+          "Vanilla",
+          "Patchouli",
+          "Tonka Bean"
+        ]
+      }
+    },
+    {
+      "name": "Black Opium Gold Attraction Edition",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Orange Blossom",
+          "Pink Pepper",
+          "Pear"
+        ],
+        "middle": [
+          "Jasmine",
+          "Coffee",
+          "Licorice",
+          "Almond"
+        ],
+        "base": [
+          "Cashmere Wood",
+          "Cedar",
+          "Patchouli",
+          "Vanilla"
+        ]
+      }
+    },
+    {
+      "name": "Black Opium Le Parfum",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Coffee"
+        ],
+        "middle": [
+          "White Flowers"
+        ],
+        "base": [
+          "Vanilla"
+        ]
+      },
+      "_caveat": "Thin: brand copy names only coffee, white flowers, and vanilla. No full pyramid found."
+    },
+    {
+      "name": "Midnight Romance Ralph Lauren",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Raspberry",
+          "Litchi"
+        ],
+        "middle": [
+          "Jasmine",
+          "Peony",
+          "Freesia"
+        ],
+        "base": [
+          "Iris",
+          "Vanilla",
+          "Ambroxan"
+        ]
+      }
+    },
+    {
+      "name": "Euphoria Bold Elixir Calvin Klein",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Jasmine Absolute"
+        ],
+        "middle": [
+          "Smokey Orchid"
+        ],
+        "base": [
+          "Vanilla",
+          "Oakwood"
+        ]
+      }
+    },
+    {
+      "name": "Love Letter Athena Club",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Peach",
+          "Black Currant",
+          "Pink Pepper",
+          "Lemon",
+          "Apple"
+        ],
+        "middle": [
+          "Coconut",
+          "Tuberose",
+          "Ylang-Ylang"
+        ],
+        "base": [
+          "Patchouli",
+          "Musk",
+          "Amber"
+        ]
+      },
+      "_caveat": "One fragrance-database listing."
+    },
+    {
+      "name": "Super Pink Athena Club",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "all": [
+          "Almond Blossom",
+          "Orchid",
+          "Vanilla"
+        ]
+      },
+      "_caveat": "Thin: only a reviewer's description found. No pyramid."
+    },
+    {
+      "name": "Hello Daise",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "all": [
+          "Raspberry",
+          "Mint"
+        ]
+      },
+      "_caveat": "Brand summary of the scent, not a note pyramid."
+    },
+    {
+      "name": "Lowkey Daise",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "all": [
+          "Rose",
+          "Blackcurrant",
+          "Jasmine",
+          "Vanilla",
+          "Sandalwood"
+        ]
+      },
+      "_caveat": "Brand summary, not a note pyramid."
+    },
+    {
+      "name": "Peachy Daise",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "all": [
+          "Berry",
+          "Mandarin",
+          "Apple",
+          "Vanilla",
+          "Cedarwood",
+          "Musk"
+        ]
+      },
+      "_caveat": "Brand summary, not a note pyramid."
+    },
+    {
+      "name": "Happy Daise",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "all": [
+          "Grape",
+          "Amber"
+        ]
+      },
+      "_caveat": "Brand summary only. Little note data found."
+    },
+    {
+      "name": "Oh So Daise",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Pear"
+        ],
+        "middle": [
+          "Orange Blossom"
+        ],
+        "base": [
+          "Patchouli",
+          "Cedarwood",
+          "Vanilla"
+        ]
+      }
+    },
+    {
+      "name": "Bloom Daise",
+      "status": "want",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "middle": [
+          "Patchouli",
+          "Violet",
+          "Vanilla",
+          "Cherry"
+        ]
+      },
+      "_caveat": "Only the heart was found. Top and base not listed."
+    },
+    {
+      "name": "Body Fantasies Signature Vanilla",
+      "status": "had",
+      "rating": "unrated",
+      "house": "",
+      "source": "retailer and fragrance-database listings found by web search (not Fragrantica)",
+      "notes": {
+        "middle": [
+          "Jasmine",
+          "Apple",
+          "Vanilla",
+          "Musk"
+        ]
+      },
+      "_caveat": "Only the heart was found, from one review site."
     }
   ]
 }
