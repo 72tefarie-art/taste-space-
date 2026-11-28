@@ -1,0 +1,26 @@
+{
+  "status": "DRAFT - not confirmed by the user; picks are based on listed notes and scent knowledge, not on the user's judgement",
+  "method": "Given a starting perfume, Precision@3 on the top 3 suggested next perfumes; relevant = listed picks",
+  "seeds": [
+    {"seed": "Candied Lychee", "relevant": ["Lychee Rose", "Eden Sparkling Lychee 39 Eau de Parfum Kayali Fragrances", "Red Wood DSQUARED²", "Ramune Monogatari"]},
+    {"seed": "Lychee Rose", "relevant": ["Candied Lychee", "Eden Sparkling Lychee 39 Eau de Parfum Kayali Fragrances", "Ramune Monogatari"]},
+    {"seed": "Angel Eau Croisière", "relevant": ["Angel Iced Star", "Angel Eau Croisière 2020 Mugler", "Angel Nova Mugler", "Angel Nova Eau de Toilette Mugler"]},
+    {"seed": "Angel Iced Star", "relevant": ["Angel Eau Croisière", "Tahiti Island Dream", "Cali Cool So...?", "Coach Floral Eau The Parfum Coach"]},
+    {"seed": "Good Girl Jasmine Absolute", "relevant": ["Good Girl Carolina Herrera", "Good Girl Glitter Collector Carolina Herrera", "Good Girl Swarovski Collector Carolina Herrera", "Good Girl Suprême Carolina Herrera"]},
+    {"seed": "Flowerbomb Midnight", "relevant": ["Miss Dior Absolutely Blooming Dior", "Grenade (Pomegranate)", "Trésor Midnight Rose", "Bright Crystal Versace"]},
+    {"seed": "Grenade (Pomegranate)", "relevant": ["Flowerbomb Midnight", "Miss Dior Absolutely Blooming Dior", "Bright Crystal Versace", "Peachy Daise"]},
+    {"seed": "Tahiti Island Dream", "relevant": ["Angel Iced Star", "Good Girl Jasmine Absolute", "Cali Cool So...?", "Coach Floral Eau The Parfum Coach"]},
+    {"seed": "Light Blue Dolce&Gabbana", "relevant": ["Light Blue Eau de Toilette Dolce&Gabbana", "Light Blue Eau Intense Dolce&Gabbana", "Twilly d'Hermès Eau Poivrée Eau de Parfum Hermès", "Eden Juicy Apple 01 Eau De Parfum Kayali Fragrances"]},
+    {"seed": "Good Girl Carolina Herrera", "relevant": ["Good Girl Glitter Collector Carolina Herrera", "Good Girl Swarovski Collector Carolina Herrera", "Good Girl Suprême Carolina Herrera", "Very Good Girl Glam Carolina Herrera"]},
+    {"seed": "Black Opium Le Parfum", "relevant": ["Black Opium Extreme", "Black Opium Gold Attraction Edition", "Black Opium Nuit Blanche", "Tiramisu Theodoros Kalotinis"]},
+    {"seed": "Tiramisu Theodoros Kalotinis", "relevant": ["Black Opium Le Parfum", "Good Girl Carolina Herrera", "Eclaire Lattafa Perfumes", "Body Fantasies Signature Vanilla"]},
+    {"seed": "Eclaire Lattafa Perfumes", "relevant": ["Midnight Poison Elixir Dior", "Sweet Tooth Sabrina Carpenter", "Tiramisu Theodoros Kalotinis", "Super Pink Athena Club"]},
+    {"seed": "Hypnotic Poison Eau de Parfum Dior", "relevant": ["Hypnotic Poison Collector Rubis Dior", "Good Girl Glitter Collector Carolina Herrera", "L’Interdit Le Parfum Givenchy", "Good Girl Swarovski Collector Carolina Herrera"]},
+    {"seed": "L’Interdit Le Parfum Givenchy", "relevant": ["Tubéreuses Castane Lancôme", "Love Letter Athena Club", "Good Girl Glitter Collector Carolina Herrera", "Good Girl Swarovski Collector Carolina Herrera"]},
+    {"seed": "Fresh Cream Warm Cashmere Philosophy", "relevant": ["Body Fantasies Signature Vanilla", "Sweet Tooth Sabrina Carpenter", "Explorer Extreme Montblanc for men", "Madison Brooks Brothers"]},
+    {"seed": "Explorer Extreme Montblanc for men", "relevant": ["Madison Brooks Brothers", "Coach the Fragrance Coach", "Fresh Cream Warm Cashmere Philosophy", "Black Sugar Aquolina"]},
+    {"seed": "Angel Nova Mugler", "relevant": ["Angel Nova Eau de Toilette Mugler", "Angel Eau Croisière 2020 Mugler", "Crystal Noir Versace"]},
+    {"seed": "Moonlight", "relevant": ["Dark Purple Montale", "Midnight Poison Elixir Dior", "Decadence Marc Jacobs", "Arabians Tonka Montale"]},
+    {"seed": "Coach Dreams Sunset Coach", "relevant": ["Coach Wild Rose Coach", "Coach Floral Eau The Parfum Coach", "Coach Love Eau de Parfum Coach", "Amazing Grace Philosophy"]}
+  ]
+}
