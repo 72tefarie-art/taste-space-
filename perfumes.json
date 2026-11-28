@@ -149,7 +149,7 @@
       "name": "Lychee Rose",
       "house": "Nest",
       "rating": "love",
-      "source": "Fragrantica 'main notes according to your votes' (user-pasted page). Fragrantica does not give pyramid tiers here.",
+      "source": "Fragrantica 'main notes according to your votes' (user-pasted page). Fragrantica does not give pyramid tiers here.; Fragrantica 'main notes according to your votes' (user-pasted page)",
       "notes": {
         "top": [],
         "middle": [],
@@ -172,6 +172,12 @@
             "votes": 136
           }
         ]
+      },
+      "vote_counts_main_notes": {
+        "Rose": 256,
+        "Litchi": 247,
+        "Raspberry": 140,
+        "Champagne Rosé": 136
       }
     },
     {
