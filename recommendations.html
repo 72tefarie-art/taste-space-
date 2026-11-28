@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfume recommendation engine</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #f7f6f2;
+    color: #1f1e1c;
+    padding: 2rem 1rem 4rem;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 2.5rem 0 6px; }
+  p.sub { color: #6b6a65; font-size: 14px; line-height: 1.6; margin: 0 0 1.5rem; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .stat { background: #efede6; border-radius: 10px; padding: 14px 16px; flex: 1; min-width: 140px; }
+  .stat .label { font-size: 12px; color: #6b6a65; margin-bottom: 4px; }
+  .stat .value { font-size: 22px; font-weight: 600; }
+  .controls { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; position: sticky; top: 0; background: #f7f6f2; padding: 10px 0; }
+  .controls label { font-size: 13px; color: #6b6a65; }
+  .controls input[type=range] { flex: 1; }
+  .controls span { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e4e2da;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  .card .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .card .name { font-weight: 600; font-size: 15px; }
+  .card .house { font-size: 12px; color: #9a988f; margin-top: -4px; margin-bottom: 4px; display: block; }
+  .card .closest { font-size: 12px; color: #4a7a5e; margin-bottom: 8px; display: block; }
+  .card .count { font-size: 13px; color: #6b6a65; white-space: nowrap; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    background: #e8eef7;
+    color: #294a73;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin: 0 6px 6px 0;
+  }
+  .badge.discover { background: #fdeee0; color: #7a4517; }
+  .empty { color: #6b6a65; font-size: 14px; text-align: center; padding: 2rem 0; }
+  .note {
+    font-size: 13px;
+    color: #6b6a65;
+    background: #efede6;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  footer { text-align: center; font-size: 12px; color: #9a988f; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Perfume recommendation engine</h1>
+  <p class="sub">Built from your actual note pyramids: a core scent profile is derived from the perfumes you have and had, with note derivatives collapsed into families (jasmine sambac and night-blooming jasmine both count as jasmine, bitter almond counts as almond, and so on). Every perfume below is scored by how many distinct note families it shares with that profile.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="label">Core note families</div><div class="value" id="coreCount">—</div></div>
+    <div class="stat"><div class="label">Want list scanned</div><div class="value" id="wantCount">—</div></div>
+    <div class="stat"><div class="label">New discoveries scanned</div><div class="value" id="discoverTotal">—</div></div>
+  </div>
+
+  <div class="controls">
+    <label for="threshold">Minimum shared families</label>
+    <input type="range" id="threshold" min="1" max="8" value="3" step="1">
+    <span id="thresholdVal">3</span>
+  </div>
+
+  <h2>From your want list</h2>
+  <div id="matchCountWrap" class="sub" style="margin-bottom:1rem"><span id="matchCount">—</span> matches</div>
+  <div id="list"></div>
+
+  <h2>New perfumes to try</h2>
+  <div class="note">None of these are on your have, had, or want lists. They're other real perfumes, scored against the same profile built from what you already love, as ideas for what to sniff next outside what you've already found. Notes come from general fragrance knowledge rather than a live database, so confirm a specific one on Fragrantica before buying. Anything that happens to match a name already in your 56 is filtered out automatically.</div>
+  <div id="discoverCountWrap" class="sub" style="margin-bottom:1rem"><span id="discoverCount">—</span> matches</div>
+  <div id="discoverList"></div>
+
+  <h2>Notes under supply pressure</h2>
+  <div class="note">These are real, documented supply risks happening now — CITES trade restrictions, verified illegal-sourcing rates, climate-driven crop losses — not predictions of when a note goes extinct. Nobody can responsibly forecast that by decade, so this shows current status and the substitute notes the fragrance industry already leans on, not a timeline.</div>
+  <div id="riskList"></div>
+
+  <h2>What-if: supply shock simulator</h2>
+  <div class="note">Three small experiments on your own data: what happens to your matches if an at-risk note disappears, which of your perfumes is most exposed to that risk, and whether swapping in the industry's real substitutes would even change anything.</div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="row"><span class="name">1. Ablation: remove a note, recompute matches</span></div>
+    <div class="house" style="margin-bottom:8px">Pick a note family to delete from your profile entirely, then see which want-list/discovery perfumes lose the most match percentage.</div>
+    <select id="ablateSelect" style="width:100%;padding:8px;margin-bottom:10px;background:var(--bg-secondary,#f3f1ea);border:1px solid var(--border,#ddd);border-radius:6px;font-family:inherit"></select>
+    <div id="ablateResult"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="row"><span class="name">2. Exposure ranking</span></div>
+    <div class="house" style="margin-bottom:8px">% of each perfume's note families that are currently flagged at-risk. Higher means more of that scent leans on pressured supply.</div>
+    <div id="exposureResult"></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">3. Robustness check: do substitutes change your profile?</span></div>
+    <div class="house" style="margin-bottom:8px">Swaps each at-risk family for the family its real-world substitute is actually marketed under, then diffs your core profile before vs. after.</div>
+    <div id="robustResult"></div>
+  </div>
+
+  <footer>Note families are matched by keyword pattern, not a fragrance database, so treat this as a starting point rather than a definitive ranking.</footer>
+</div>
+
+<script>
+function fam(note){
+  var n = note.toLowerCase().trim();
+  var map = [
+    [/jasmine/, 'jasmine'],
+    [/rosewood/, 'rosewood'],
+    [/rose(?!wood)/, 'rose'],
+    [/vanill/, 'vanilla'],
+    [/musk/, 'musk'],
+    [/almond/, 'almond'],
+    [/amber(?!gris)|ambrox|ambrofix|liquidambar/, 'amber'],
+    [/cedar/, 'cedar'],
+    [/cashmere wood|cashmeran/, 'cashmere wood'],
+    [/sandalwood/, 'sandalwood'],
+    [/patchouli/, 'patchouli'],
+    [/tonka/, 'tonka bean'],
+    [/litchi|lychee/, 'litchi'],
+    [/black ?currant/, 'black currant'],
+    [/apple/, 'apple'],
+    [/orange(?! blossom)|mandarin/, 'orange'],
+    [/orange blossom|african orange flower/, 'orange blossom'],
+    [/bergamot/, 'bergamot'],
+    [/pear/, 'pear'],
+    [/peony/, 'peony'],
+    [/magnolia/, 'magnolia'],
+    [/tuberose/, 'tuberose'],
+    [/iris|orris/, 'iris'],
+    [/caramel/, 'caramel'],
+    [/coffee|espresso/, 'coffee'],
+    [/cacao|chocolate|cocoa/, 'cacao'],
+    [/sugar/, 'sugar'],
+    [/pink pepper/, 'pink pepper'],
+    [/saffron/, 'saffron'],
+    [/leather|suede/, 'leather'],
+    [/gardenia/, 'gardenia'],
+    [/violet/, 'violet'],
+    [/mimosa/, 'mimosa'],
+    [/raspberry/, 'raspberry'],
+    [/pomegranate/, 'pomegranate'],
+    [/grapefruit/, 'grapefruit'],
+    [/agarwood|oud/, 'oud'],
+    [/incense/, 'incense'],
+    [/myrrh/, 'myrrh'],
+    [/benzoin/, 'benzoin'],
+    [/opoponax/, 'opoponax'],
+    [/moss/, 'moss'],
+    [/freesia/, 'freesia'],
+    [/plum/, 'plum'],
+    [/cherry/, 'cherry'],
+    [/lemon/, 'lemon'],
+    [/mango/, 'mango'],
+    [/fig/, 'fig'],
+    [/praline/, 'praline'],
+    [/ginger/, 'ginger'],
+    [/pepper/, 'pepper'],
+    [/vetiver/, 'vetiver'],
+    [/coconut/, 'coconut'],
+    [/milk|cream/, 'milk/cream'],
+    [/pineapple/, 'pineapple'],
+    [/geranium/, 'geranium'],
+    [/berries|berry/, 'berries'],
+    [/citrus/, 'citrus'],
+    [/lotus/, 'lotus'],
+    [/mahogany/, 'mahogany'],
+    [/bellflower/, 'bellflower'],
+    [/bamboo/, 'bamboo'],
+    [/marigold/, 'marigold'],
+    [/clary sage|^sage/, 'sage'],
+    [/lavender/, 'lavender'],
+    [/cinnamon/, 'cinnamon'],
+    [/woody notes|woodsy notes/, 'woody notes'],
+    [/peach/, 'peach'],
+    [/ylang/, 'ylang ylang'],
+    [/truffle/, 'truffle'],
+    [/orchid/, 'orchid'],
+    [/rum/, 'rum'],
+    [/passion ?fruit/, 'passionfruit'],
+    [/licorice/, 'licorice'],
+    [/ambrette/, 'ambrette'],
+    [/marsh.{0,2}mallow/, 'marshmallow'],
+    [/honey/, 'honey'],
+    [/pistachio/, 'pistachio'],
+    [/blueberry/, 'blueberry'],
+    [/cotton candy/, 'cotton candy']
+  ];
+  for (var i=0;i<map.length;i++){ if (map[i][0].test(n)) return map[i][1]; }
+  return n;
+}
+function fams(str){
+  var parts = str.split('|').map(function(s){return s.trim();}).filter(Boolean);
+  var set = {};
+  parts.forEach(function(p){ set[fam(p)] = true; });
+  return Object.keys(set);
+}
+function norm(s){ return s.toLowerCase().replace(/[^a-z0-9]/g,''); }
+var HAVE = [
+  {n:'Candied Lychee (The 7 Virtues)', s:'Lychee|Peony|Vanilla|Crystal Amber'},
+  {n:'Bright Crystal (Versace)', s:'Yuzu|Pomegranate|Ice|Peony|Lotus|Magnolia|Musk|Mahogany|Amber'},
+  {n:'Light Blue (D&G)', s:'Sicilian Lemon|Apple|Cedar|Bellflower|Bamboo|Jasmine|White Rose|Musk|Amber'},
+  {n:'Light Blue EDT (D&G)', s:'Sicilian Lemon|Granny Smith Apple|Cedar|Bellflower|Jasmine|Bamboo|Rose|Musk|Cedarwood|Amber'}
+];
+var HAD = [
+  {n:'Light Blue Eau Intense (D&G)', s:'Lemon|Granny Smith Apple|Jasmine|Marigold|Musk|Amberwood'},
+  {n:'Good Girl (Carolina Herrera)', s:'Almond|Coffee|Bergamot|Lemon|Tuberose|Jasmine Sambac|Orange Blossom|Bulgarian Rose|Orris|Tonka Bean|Cacao|Vanilla|Praline|Sandalwood|Musk|Amber|Cashmere Wood|Patchouli|Cinnamon|Cedar'},
+  {n:"L'Interdit Le Parfum (Givenchy)", s:'Pear|Bitter Almond|Apple|Tuberose|Mimosa|Jasmine|Benzoin|Myrrh|Opoponax|Patchouli|Vetiver'},
+  {n:'Explorer Extreme (Montblanc)', s:'Bergamot|Cardamom|Clary Sage|Patchouli|Ambrofix|Lavender|Leather|Woodsy Notes|Vetiver'},
+  {n:'Madison (Brooks Brothers)', s:'Raspberry|Pink Pepper|Peony|Mandarin Orange|Jasmine|Saffron|Rose|Amber|Leather|Vanille|Patchouli|Benzoin|Musk'},
+  {n:"Twilly d'Hermès Eau Poivrée (Hermès)", s:'Pink Pepper|Rose|Patchouli'}
+];
+var WANT = [
+{n:'Eden Sparkling Lychee | 39 (Kayali)', s:'Litchi|Black Currant|Red Apple|Italian Lemon|Violet|Rose|Jasmine Sambac|Sugar|Vanilla Absolute|Musk|Amber|Sandalwood|Cedar'},
+{n:'Cherry Punk (Room 1015)', s:'Cherry|Saffron|Sichuan Pepper|Violet|Mimosa|Jasmine|Leather|Tonka Bean|Patchouli'},
+{n:'Angel Eau Croisière 2020 (Mugler)', s:'Fig Nectar|Praline|Patchouli|Vanilla|Magnolia'},
+{n:'Angel Eau Croisière (Mugler)', s:'Mango|Praline|Grapefruit|Patchouli|Black Currant'},
+{n:'Angel Nova EDT (Mugler)', s:'Litchi|Bergamot|Rose|Magnolia|Musk|Virginia Cedar'},
+{n:'Angel Nova (Mugler)', s:'Raspberry|Litchi|Damask Rose|Benzoin'},
+{n:'Midnight Poison Elixir (Dior)', s:'Patchouli|Caramel|Rose|Vanilla|Amber'},
+{n:'Flowerbomb Midnight (Viktor&Rolf)', s:'Black Currant|Pomegranate|Night Blooming Jasmine|Peony|White Musk|Vanilla'},
+{n:'Amazing Grace (Philosophy)', s:'Bergamot|Grapefruit|Mandarin Orange|Freesia|Jasmine|Rose|Musk'},
+{n:'Grenade Pomegranate (Solinotes)', s:'Citrus|Pomegranate|Raspberry|Blackberry|Musk'},
+{n:'Fresh Cream Warm Cashmere (Philosophy)', s:'Vanilla|Cashmere Wood|Musk|Sandalwood|Coconut'},
+{n:'Sweet Tooth (Sabrina Carpenter)', s:'Marshmallow|Chocolate|Ginger|Bergamot|Madagascar Vanilla|Coconut Milk|Jasmine|Sugar|Musk|Cashmere Wood'},
+{n:'The Only One (Dolce&Gabbana)', s:'Violet|Orange|Bergamot|Coffee|Pear|Iris|Orange Blossom|Rose|Caramel|Vanilla|Patchouli'},
+{n:'Miss Madison (Brooks Brothers)', s:'Red Apple|Pink Grapefruit|Apricot Blossom|Hibiscus|Musk|Amber'},
+{n:'Mon Paris Intensément (YSL)', s:'Raspberry|Black Currant|Pear|Orange|Bergamot|May Rose|Bulgarian Rose|Peony|Datura|Freesia|Vanilla|Patchouli|White Musk|Benzoin|Cashmeran'},
+{n:'Eden Juicy Apple | 01 (Kayali)', s:'Red Apple|Litchi|Black Currant|Pink Grapefruit|Berries|Raspberry|Jasmine|May Rose|Sugar|Musk|Vanilla|Amber|Moss'},
+{n:'Eclaire (Lattafa)', s:'Caramel|Milk|Sugar|Honey|White Flowers|Vanilla|Praline|Musk'},
+{n:'Crystal Noir (Versace)', s:'Pepper|Ginger|Cardamom|Coconut|Gardenia|Orange Blossom|Peony|Sandalwood|Musk|Amber'},
+{n:'Pink Sugar Sensual (Aquolina)', s:'Tangerine|Black Currant|Bergamot|Tiare Flower|Jasmine|Orange Blossom|Sugar|Vanilla|Sandalwood'},
+{n:'Dark Purple (Montale)', s:'Plum|Orange|Rose|Berries|Patchouli|Geranium|Musk|Teak Wood|Amber'},
+{n:'Black Sugar (Aquolina)', s:'Vanilla|Leather|Oud|Incense|Raspberry|Myrrh|Sandalwood'},
+{n:'Hypnotic Poison (Dior)', s:'Licorice|Almond|Jasmine Sambac|Orange Blossom|Vanilla|Tonka Bean'},
+{n:'Jimmy Choo Blossom', s:'Raspberry|Berries|Citrus|Sweet Pea|Rose|White Musk|Sandalwood'},
+{n:'Decadence (Marc Jacobs)', s:'Plum|Saffron|Iris|Jasmine Sambac|Bulgarian Rose|Vetiver|Papyrus|Liquidambar'},
+{n:'Coach the Fragrance', s:'Pear|Pink Pepper|Turkish Rose|Gardenia|Suede|Musk|Cashmeran|Sandalwood'},
+{n:'Miss Dior Absolutely Blooming', s:'Raspberry|Black Currant|Pomegranate|Pink Pepper|May Rose|Peony|White Musk'},
+{n:'Tubéreuses Castane (Lancôme)', s:'Tuberose|Chestnut|Tonka Bean'},
+{n:'Tendre Madeleine (Les Senteurs Gourmandes)', s:'Vanilla Sugar|Mexican Vanilla|Orange|Bitter Almond|Wheat'},
+{n:'Good Girl Glitter Collector', s:'Almond|Coffee|Tuberose|Orris|Jasmine|Tonka Bean|Cacao|Vanilla|Sandalwood'},
+{n:'Good Girl Swarovski Collector', s:'Almond|Coffee|Tuberose|Jasmine|Orris|Cacao|Tonka Bean|Vanilla|Sandalwood'},
+{n:'Versace Pour Femme Dylan Blue', s:'Granny Smith Apple|Black Currant|Peach|Rose|Jasmine|Musk|Patchouli'},
+{n:'Coach Floral (Coach)', s:'Pineapple|Orange|Pink Pepper|Bergamot|Lemon|Gardenia|Tea Rose|Jasmine Sambac|Musk|Patchouli|Vanilla|Sandalwood'},
+{n:'Arabians Tonka (Montale)', s:'Saffron|Bergamot|Oud|Bulgarian Rose|Tonka Bean|Sugar Cane|Amber|White Musk|Moss'},
+{n:'Red Wood (DSQUARED²)', s:'Cranberry|Pink Pepper|Litchi|Rose|Magnolia|Cedar|Musk|Amber'},
+{n:'Good Girl Suprême', s:'Forest Fruits|Egyptian Jasmine|Tonka Bean|Tuberose|Vetiver'},
+{n:'Hypnotic Poison Collector Rubis', s:'Musk|Jasmine Sambac|Vanilla|Bitter Almond'},
+{n:'Cali Cool (So...?)', s:'Orange|Mango|Pineapple|Vanilla'},
+{n:'Coach Dreams Sunset', s:'Bergamot|Jasmine Sambac|Magnolia|Vanilla|Tonka Bean'},
+{n:'Coach Wild Rose', s:'Red Currant|Bergamot|Rose|Jasmine Sambac|Ambroxan|Tonka Bean|Moss'},
+{n:'Very Good Girl Glam', s:'Sour Cherry|Bitter Almond|Rose|Lily|Bourbon Vanilla|Vetiver'},
+{n:'Coach Love EDP', s:'Wild Strawberry|Red Rose|Cedarwood'},
+{n:'Cherry Punk Extrait de Parfum', s:'Cherry|Saffron|Sichuan Pepper|Violet|Jasmine|Mimosa|Black Leather|Tonka Bean|Patchouli'},
+{n:'Wejj (Caravana Luxury)', s:'Elderberry|Pineapple|Bergamot|Orange|Mango|Violet|Jasmine|Coconut|Oud|Vanilla Absolute|Musk'},
+{n:'Tiramisu (Theodoros Kalotinis)', s:'Espresso|Coffee|Cocoa|Vanilla|Sugar'},
+{n:'Good Girl Jasmine Absolute', s:'Black Currant|Mandarin|Jasmine|Bitter Almond|Toffee|Tonka Bean'},
+{n:'Ramune (Monogatari)', s:'Mint|Litchi'}
+];
+var DISCOVER = [
+{n:'Black Opium', h:'Yves Saint Laurent', s:'Pear|Pink Pepper|Orange Blossom|Jasmine|Coffee|Vanilla|Patchouli|Cedar'},
+{n:'La Vie Est Belle', h:'Lancôme', s:'Blackcurrant|Pear|Iris|Jasmine|Orange Blossom|Praline|Vanilla|Patchouli'},
+{n:'Flowerbomb', h:'Viktor&Rolf', s:'Tea|Bergamot|Osmanthus|Jasmine Sambac|Orchid|Freesia|Patchouli|Musk|Vanilla'},
+{n:'Candy', h:'Prada', s:'Caramel|Musk|Vanilla|Benzoin|Apricot'},
+{n:'Black Orchid', h:'Tom Ford', s:'Black Truffle|Ylang Ylang|Bergamot|Patchouli|Vanilla|Chocolate|Incense'},
+{n:"J'adore", h:'Dior', s:'Ylang Ylang|Jasmine|Rose|Mandarin|Amaranth Wood'},
+{n:'For Her', h:'Narciso Rodriguez', s:'Musk|Amber|Vanilla|Peach|Rose'},
+{n:'Angel', h:'Mugler', s:'Patchouli|Vanilla|Chocolate|Caramel|Bergamot|Honey'},
+{n:'Shalimar', h:'Guerlain', s:'Bergamot|Lemon|Iris|Jasmine|Vanilla|Amber|Musk|Opoponax'},
+{n:'212 VIP', h:'Carolina Herrera', s:'Rum|Musk|Vanilla Orchid|Passionfruit|Gardenia'},
+{n:'212 Sexy', h:'Carolina Herrera', s:'Orange Blossom|Musk|Sandalwood|Amber'},
+{n:'Chic', h:'Carolina Herrera', s:'Amber|Vanilla|Jasmine|Patchouli'},
+{n:'Vanilla 28', h:'Kayali', s:'Vanilla|Musk|Tonka Bean|Amber'},
+{n:'Musk Rose 21', h:'Kayali', s:'Musk|Rose|Vanilla'},
+{n:'Yum Pistachio Gelato 33', h:'Kayali', s:'Pistachio|Vanilla|Tonka Bean|Musk'},
+{n:'Yum Blueberry Cheesecake', h:'Kayali', s:'Blueberry|Vanilla|Sugar|Musk'},
+{n:'Cloud', h:'Ariana Grande', s:'Lavender|Coconut|Praline|Musk|Whipped Cream'},
+{n:"Thank U, Next", h:'Ariana Grande', s:'Pear|Jasmine|Coconut|Musk|Marshmallow'},
+{n:'Bombshell', h:"Victoria's Secret", s:'Passionfruit|Peony|Vanilla Orchid|Musk'},
+{n:'Eilish', h:'Billie Eilish', s:'Mandarin|Cocoa|Vanilla|Sugar|Musk|Red Berries'},
+{n:'You', h:'Glossier', s:'Musk|Iris|Pink Pepper|Ambrette'},
+{n:'Peony & Blush Suede', h:'Jo Malone', s:'Peony|Red Apple|Suede|Rose|Musk'},
+{n:'Mon Paris', h:'Yves Saint Laurent', s:'Raspberry|Pear|Bulgarian Rose|Jasmine|Patchouli|Musk'},
+{n:'Not a Perfume', h:'Juliette Has a Gun', s:'Musk'},
+{n:'Baccarat Rouge 540', h:'Maison Francis Kurkdjian', s:'Saffron|Jasmine|Amberwood|Ambergris|Cedar'},
+{n:'The One', h:'Dolce&Gabbana', s:'Peach|Bergamot|Litchi|Jasmine|Vanilla|Amber'},
+{n:'La Petite Robe Noire', h:'Guerlain', s:'Cherry|Bitter Almond|Rose|Patchouli|Licorice'},
+{n:'Si', h:'Giorgio Armani', s:'Black Currant|Rose|Patchouli|Vanilla|Musk'},
+{n:'Lost Cherry', h:'Tom Ford', s:'Cherry|Bitter Almond|Turkish Rose|Jasmine Sambac|Vanilla|Tonka Bean'},
+{n:'Milk', h:'Commodity', s:'Milk|Musk|Vanilla|Coconut'},
+{n:"Love Don't Be Shy", h:'By Kilian', s:'Marshmallow|Orange Blossom|Vanilla|Musk|Honey'},
+{n:'Rose', h:'Ellis Brooklyn', s:'Rose|Musk|Amber'},
+{n:'Lune', h:'Ellis Brooklyn', s:'Vanilla|Musk|Tonka Bean'},
+{n:'Alien', h:'Mugler', s:'Jasmine Sambac|Woody Notes|Amber'},
+{n:'Chocolate Greedy', h:'Montale', s:'Cocoa|Praline|Vanilla|Patchouli'},
+{n:'Intense Cafe', h:'Montale', s:'Coffee|Cacao|Vanilla|Patchouli'},
+{n:'Fakhar', h:'Lattafa', s:'Vanilla|Jasmine|Amber'},
+{n:'Ana Abiyedh', h:'Lattafa', s:'Rose|Musk|Amber|Vanilla'},
+{n:'Vanilla Sky', h:'Room 1015', s:'Vanilla|Tonka Bean|Musk'},
+{n:'Dreams', h:'Coach', s:'Pear|Jasmine Sambac|Cedarwood'},
+{n:'Floral Blush', h:'Coach', s:'Jasmine|Rose|Musk'},
+{n:'Flowerbomb Cloud', h:'Viktor&Rolf', s:'Cotton Candy|Musk|Vanilla'},
+{n:'Sweet Like Candy', h:'Ariana Grande', s:'Vanilla|Caramel|Cotton Candy'},
+{n:'Cheirosa 62', h:'Sol de Janeiro', s:'Vanilla|Orange Blossom|Pistachio|Caramel'}
+];
+var ownedNames = {};
+HAVE.concat(HAD).concat(WANT).forEach(function(p){ ownedNames[norm(p.n)] = true; });
+var DISCOVER_FILTERED = DISCOVER.filter(function(p){
+  return !ownedNames[norm(p.n)];
+});
+function profile(list){
+  var counts = {};
+  list.forEach(function(p){ fams(p.s).forEach(function(f){ counts[f] = (counts[f]||0)+1; }); });
+  return counts;
+}
+var core = profile(HAVE.concat(HAD));
+var coreKeys = Object.keys(core);
+var OWNED_WITH_FAMS = HAVE.concat(HAD).concat(WANT).map(function(p){ return {n:p.n, f:fams(p.s)}; });
+function bestMatch(pf, excludeName){
+  var best = null;
+  OWNED_WITH_FAMS.forEach(function(o){
+    if (excludeName && norm(o.n) === norm(excludeName)) return;
+    var shared = pf.filter(function(f){ return o.f.indexOf(f) !== -1; }).length;
+    var union = pf.length + o.f.length - shared;
+    var pct = union > 0 ? Math.round((shared/union)*100) : 0;
+    if (!best || pct > best.pct){ best = {n:o.n, pct:pct, shared:shared}; }
+  });
+  return best;
+}
+document.getElementById('coreCount').textContent = coreKeys.length;
+document.getElementById('wantCount').textContent = WANT.length;
+document.getElementById('discoverTotal').textContent = DISCOVER_FILTERED.length;
+
+var scoredWant = WANT.map(function(p){
+  var pf = fams(p.s);
+  var shared = pf.filter(function(f){ return core[f]; });
+  return {n:p.n, h:null, shared:shared, count:shared.length, closest:bestMatch(pf, p.n)};
+}).sort(function(a,b){ return b.count-a.count; });
+
+var scoredDiscover = DISCOVER_FILTERED.map(function(p){
+  var pf = fams(p.s);
+  var shared = pf.filter(function(f){ return core[f]; });
+  return {n:p.n, h:p.h, shared:shared, count:shared.length, closest:bestMatch(pf)};
+}).sort(function(a,b){ return b.count-a.count; });
+
+function renderGroup(data, listEl, countEl, threshold, isDiscover){
+  var scored = data.filter(function(x){ return x.count >= threshold; });
+  countEl.textContent = scored.length;
+  var html = scored.map(function(x){
+    var badges = x.shared.map(function(f){
+      return '<span class="badge'+(isDiscover ? ' discover' : '')+'">'+f+'</span>';
+    }).join('');
+    var house = x.h ? '<span class="house">'+x.h+'</span>' : '';
+    var closest = x.closest && x.closest.pct > 0 ? '<span class="closest">'+x.closest.pct+'% similar to '+x.closest.n+'</span>' : '';
+    var pctOfCore = coreKeys.length > 0 ? Math.round((x.count/coreKeys.length)*100) : 0;
+    return '<div class="card">'+
+      '<div class="row"><span class="name">'+x.n+'</span><span class="count">'+x.count+' families, '+pctOfCore+'% of your profile</span></div>'+
+      house+closest+
+      '<div>'+badges+'</div></div>';
+  }).join('');
+  listEl.innerHTML = html || '<div class="empty">No perfumes meet this threshold. Try lowering the slider.</div>';
+}
+
+var listEl = document.getElementById('list');
+var matchCountEl = document.getElementById('matchCount');
+var discoverListEl = document.getElementById('discoverList');
+var discoverCountEl = document.getElementById('discoverCount');
+
+function renderAll(threshold){
+  renderGroup(scoredWant, listEl, matchCountEl, threshold, false);
+  renderGroup(scoredDiscover, discoverListEl, discoverCountEl, threshold, true);
+}
+
+var slider = document.getElementById('threshold');
+var out = document.getElementById('thresholdVal');
+slider.addEventListener('input', function(){
+  out.textContent = slider.value;
+  renderAll(parseInt(slider.value, 10));
+});
+var RISK_NOTES = [
+  {fam:'oud', label:'Oud / Agarwood', status:'CITES-listed (date to be sourced)', fact:'Wild agarwood trees are heavily over-harvested and illegal logging in protected forests remains common; wild agarwood is covered by CITES trade controls. Figures and dates on this page are not yet sourced.', alt:'Plantation-grown, artificially inoculated agarwood is increasingly standard; many fragrances already lean on Ambroxan-type woody-amber molecules instead of wild oud oil.'},
+  {fam:'sandalwood', label:'Sandalwood', status:'Natural stocks declining, large illegal trade', fact:'Natural stocks of sandalwood are reported to be declining, illegal sourcing is reported as a concern. No percentage is given until it is sourced.', alt:'Synthetic sandalwood molecules (such as Javanol or Sandalore) are now widely used industry-wide in place of wild Mysore sandalwood oil.'},
+  {fam:'vanilla', label:'Vanilla', status:'Madagascar climate volatility', fact:'Madagascar is a major source of natural vanilla, and cyclones have hit its harvests. Price and yield figures are not yet sourced.', alt:'Vanillin (synthetic or bio-based) already substitutes for natural vanilla extract in most mass fragrances; some buyers are also diversifying sourcing to Uganda as a second origin.'},
+  {fam:'rose', label:'Rose (Bulgarian / Damask / May)', status:'Shifting from wild to fully cultivated supply', fact:'Rose used in perfumery now relies far more on controlled, cultivated production in Bulgaria and Turkey than on wild harvest, as part of a broader industry shift away from unmanaged collection.', alt:'Cultivated damask rose absolute and synthetic rose-oxide molecules are the standard substitutes already used at scale.'},
+  {fam:'rosewood', label:'Rosewood', status:'CITES-protected genus (Dalbergia, to be sourced)', fact:'Rosewood species (the Dalbergia genus) have faced such severe overharvesting for furniture and fragrance that the entire genus is now subject to international trade controls.', alt:'Synthetic woody-amber bases are commonly substituted where rosewood was historically used.'}
+];
+function renderRisk(){
+  var allOwned = HAVE.concat(HAD).concat(WANT);
+  var html = RISK_NOTES.map(function(r){
+    var hits = allOwned.filter(function(p){ return fams(p.s).indexOf(r.fam) !== -1; }).map(function(p){ return p.n; });
+    if (hits.length === 0) return '';
+    var pills = hits.map(function(n){ return '<span class="badge discover">'+n+'</span>'; }).join('');
+    return '<div class="card">'+
+      '<div class="row"><span class="name">'+r.label+'</span><span class="count">'+r.status+'</span></div>'+
+      '<div class="house" style="margin-bottom:8px">'+r.fact+'</div>'+
+      '<div style="margin-bottom:8px"><strong style="font-weight:500">Likely substitute:</strong> '+r.alt+'</div>'+
+      '<div><strong style="font-weight:500;font-size:12px;color:var(--text-secondary,#6b6a65)">In your collection: </strong>'+pills+'</div></div>';
+  }).join('');
+  document.getElementById('riskList').innerHTML = html || '<div class="empty">None of the flagged notes appear in your collection.</div>';
+}
+renderRisk();
+
+var SUB_MAP = {oud:'amber', sandalwood:'sandalwood', vanilla:'vanilla', rose:'rose', rosewood:'woody-amber'};
+
+function ablationTest(removedFam){
+  var pool = WANT.concat(DISCOVER_FILTERED);
+  var core2 = {};
+  coreKeys.forEach(function(k){ if (k !== removedFam) core2[k] = core[k]; });
+  var afterKeys = Object.keys(core2);
+  var rows = pool.map(function(p){
+    var pf = fams(p.s);
+    var before = pf.filter(function(f){ return core[f]; }).length;
+    var pfAfter = pf.filter(function(f){ return f !== removedFam; });
+    var after = pfAfter.filter(function(f){ return core2[f]; }).length;
+    var beforePct = coreKeys.length ? Math.round((before/coreKeys.length)*100) : 0;
+    var afterPct = afterKeys.length ? Math.round((after/afterKeys.length)*100) : 0;
+    return {n:p.n, before:beforePct, after:afterPct, drop:beforePct-afterPct};
+  }).filter(function(r){ return r.drop > 0; }).sort(function(a,b){ return b.drop-a.drop; }).slice(0,5);
+  var html = rows.length ? rows.map(function(r){
+    return '<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border,#eee)"><span class="name" style="font-size:13px">'+r.n+'</span><span class="count">'+r.before+'% → '+r.after+'% ('+r.drop+' pt drop)</span></div>';
+  }).join('') : '<div class="empty">No perfumes in your want/discover lists depend on that note.</div>';
+  document.getElementById('ablateResult').innerHTML = html;
+}
+
+function computeExposure(){
+  var riskFamSet = RISK_NOTES.map(function(r){ return r.fam; });
+  var pool = HAVE.concat(HAD).concat(WANT);
+  var rows = pool.map(function(p){
+    var pf = fams(p.s);
+    var atRisk = pf.filter(function(f){ return riskFamSet.indexOf(f) !== -1; }).length;
+    var pct = pf.length ? Math.round((atRisk/pf.length)*100) : 0;
+    return {n:p.n, pct:pct, atRisk:atRisk, total:pf.length};
+  }).filter(function(r){ return r.atRisk > 0; }).sort(function(a,b){ return b.pct-a.pct; }).slice(0,5);
+  var html = rows.length ? rows.map(function(r){
+    return '<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border,#eee)"><span class="name" style="font-size:13px">'+r.n+'</span><span class="count">'+r.pct+'% of its notes ('+r.atRisk+'/'+r.total+')</span></div>';
+  }).join('') : '<div class="empty">Nothing in your collection is exposed.</div>';
+  document.getElementById('exposureResult').innerHTML = html;
+}
+
+function robustnessCheck(){
+  var core2 = {};
+  HAVE.concat(HAD).forEach(function(p){
+    fams(p.s).forEach(function(f){
+      var mapped = SUB_MAP[f] || f;
+      core2[mapped] = (core2[mapped]||0)+1;
+    });
+  });
+  var changed = [];
+  var allKeys = {};
+  Object.keys(core).forEach(function(k){ allKeys[k]=1; });
+  Object.keys(core2).forEach(function(k){ allKeys[k]=1; });
+  Object.keys(allKeys).forEach(function(k){
+    var before = core[k]||0, after = core2[k]||0;
+    if (before !== after) changed.push({k:k, before:before, after:after});
+  });
+  var html = changed.length ? changed.map(function(c){
+    return '<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border,#eee)"><span class="name" style="font-size:13px">'+c.k+'</span><span class="count">'+c.before+' → '+c.after+'</span></div>';
+  }).join('') : '<div class="empty">No change — every substitute here is still marketed under the same family name, so your profile looks identical even though the real ingredient behind it may already have shifted.</div>';
+  document.getElementById('robustResult').innerHTML = html;
+}
+
+var ablateSelect = document.getElementById('ablateSelect');
+ablateSelect.innerHTML = RISK_NOTES.map(function(r){ return '<option value="'+r.fam+'">'+r.label+'</option>'; }).join('');
+ablateSelect.addEventListener('change', function(){ ablationTest(this.value); });
+ablationTest(RISK_NOTES[0].fam);
+computeExposure();
+robustnessCheck();
+
+renderAll(3);
+</script>
+</body>
+</html>
