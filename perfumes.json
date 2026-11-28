@@ -1,0 +1,445 @@
+{
+  "_note": "Perfume ratings and notes from the owner's tracker export and Fragrantica pages the owner pasted. Only rated perfumes are included. Ratings: love, like, dislike.",
+  "perfumes": [
+    {
+      "name": "Candied Lychee",
+      "house": "The 7 Virtues",
+      "rating": "love",
+      "source": "user export",
+      "notes": {
+        "top": [
+          "Lychee"
+        ],
+        "middle": [
+          "Peony"
+        ],
+        "base": [
+          "Vanilla",
+          "Crystal Amber"
+        ]
+      }
+    },
+    {
+      "name": "Grenade (Pomegranate)",
+      "house": "Solinotes",
+      "rating": "love",
+      "source": "user export",
+      "notes": {
+        "top": [
+          "Citruses"
+        ],
+        "middle": [
+          "Pomegranate",
+          "Raspberry",
+          "Blackberry"
+        ],
+        "base": [
+          "Musk"
+        ]
+      }
+    },
+    {
+      "name": "Angel Eau Croisière",
+      "house": "Mugler",
+      "rating": "love",
+      "source": "Fragrantica 'main notes according to your votes' (user-pasted page). Fragrantica does not give pyramid tiers here.",
+      "notes": {
+        "top": [],
+        "middle": [],
+        "base": [],
+        "all_by_votes": [
+          {
+            "note": "Fig Nectar",
+            "votes": 521
+          },
+          {
+            "note": "Praline",
+            "votes": 288
+          },
+          {
+            "note": "Patchouli",
+            "votes": 274
+          },
+          {
+            "note": "Vanilla",
+            "votes": 252
+          },
+          {
+            "note": "Magnolia",
+            "votes": 202
+          }
+        ]
+      },
+      "_caveat": "The export lists a separate 'Angel Eau Croisière 2020' with different notes. These votes may not match either version; the page does not say which release it covers."
+    },
+    {
+      "name": "Flowerbomb Midnight",
+      "house": "Viktor&Rolf",
+      "rating": "love",
+      "source": "user export",
+      "notes": {
+        "top": [
+          "Black Currant",
+          "Pomegranate"
+        ],
+        "middle": [
+          "Night Blooming Jasmine",
+          "Peony"
+        ],
+        "base": [
+          "White Musk",
+          "Vanilla"
+        ]
+      }
+    },
+    {
+      "name": "Good Girl Jasmine Absolute",
+      "house": "Carolina Herrera",
+      "rating": "like",
+      "source": "user export",
+      "notes": {
+        "top": [
+          "Blackcurrant",
+          "Mandarin"
+        ],
+        "middle": [
+          "Jasmine",
+          "Bitter Almond"
+        ],
+        "base": [
+          "Toffee",
+          "Tonka Bean"
+        ]
+      }
+    },
+    {
+      "name": "Angel Iced Star",
+      "house": "Mugler",
+      "rating": "love",
+      "source": "Fragrantica 'main notes according to your votes' (user-pasted page). Fragrantica does not give pyramid tiers here.",
+      "notes": {
+        "top": [],
+        "middle": [],
+        "base": [],
+        "all_by_votes": [
+          {
+            "note": "Pineapple",
+            "votes": 392
+          },
+          {
+            "note": "Coconut",
+            "votes": 355
+          },
+          {
+            "note": "Vanilla",
+            "votes": 200
+          },
+          {
+            "note": "Praline",
+            "votes": 186
+          },
+          {
+            "note": "Patchouli",
+            "votes": 179
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lychee Rose",
+      "house": "Nest",
+      "rating": "love",
+      "source": "Fragrantica 'main notes according to your votes' (user-pasted page). Fragrantica does not give pyramid tiers here.",
+      "notes": {
+        "top": [],
+        "middle": [],
+        "base": [],
+        "all_by_votes": [
+          {
+            "note": "Rose",
+            "votes": 256
+          },
+          {
+            "note": "Litchi",
+            "votes": 247
+          },
+          {
+            "note": "Raspberry",
+            "votes": 140
+          },
+          {
+            "note": "Champagne Rosé",
+            "votes": 136
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tahiti Island Dream",
+      "house": "Bath & Body Works",
+      "rating": "like",
+      "source": "Fragrantica pyramid tiers and vote counts (two user-pasted Fragrantica pages, both for the 2015 release)",
+      "notes": {
+        "top": [
+          "Coconut Nectar",
+          "Kiwi Flower",
+          "Pear",
+          "Mandarin Orange"
+        ],
+        "middle": [
+          "Frangipani",
+          "Jasmine",
+          "Water Lily"
+        ],
+        "base": [
+          "Vanilla",
+          "Amber",
+          "Musk",
+          "Australian Sandalwood"
+        ]
+      },
+      "vote_counts_page_1": [
+        {
+          "note": "Coconut Water",
+          "votes": 43
+        },
+        {
+          "note": "Tahitian Vanilla",
+          "votes": 37
+        },
+        {
+          "note": "Frangipani",
+          "votes": 30
+        },
+        {
+          "note": "Kiwi Flower",
+          "votes": 27
+        },
+        {
+          "note": "Musk",
+          "votes": 24
+        },
+        {
+          "note": "Mandarin Orange",
+          "votes": 19
+        }
+      ],
+      "vote_counts_page_2": [
+        {
+          "note": "Coconut Nectar",
+          "votes": 109
+        },
+        {
+          "note": "Vanilla",
+          "votes": 85
+        },
+        {
+          "note": "Kiwi Flower",
+          "votes": 66
+        },
+        {
+          "note": "Frangipani",
+          "votes": 53
+        },
+        {
+          "note": "Jasmine",
+          "votes": 52
+        },
+        {
+          "note": "Pear",
+          "votes": 50
+        }
+      ],
+      "_caveat": "The two pasted pages give different vote counts for the same notes. Both are kept. The first page has no tier breakdown, and the second page lists tiers."
+    },
+    {
+      "name": "Angel",
+      "house": "Mugler",
+      "rating": "dislike",
+      "source": "Fragrantica 'main notes according to your votes' and tier lists (user-pasted page)",
+      "notes": {
+        "top": [
+          "Cotton Candy",
+          "Coconut",
+          "Cassis",
+          "Melon",
+          "Jasmine",
+          "Bergamot",
+          "Pineapple",
+          "Mandarin Orange"
+        ],
+        "middle": [
+          "Honey",
+          "Red Berries",
+          "Blackberry",
+          "Plum",
+          "Apricot",
+          "Jasmine",
+          "Peach",
+          "Nutmeg",
+          "Caraway",
+          "Orchid",
+          "Rose",
+          "Lily-of-the-Valley"
+        ],
+        "base": [
+          "Patchouli",
+          "Chocolate",
+          "Caramel",
+          "Vanilla",
+          "Tonka Bean",
+          "Amber",
+          "Musk",
+          "Sandalwood"
+        ]
+      },
+      "vote_counts_top_5": [
+        {
+          "note": "Patchouli",
+          "votes": 9285
+        },
+        {
+          "note": "Chocolate",
+          "votes": 6333
+        },
+        {
+          "note": "Honey",
+          "votes": 5764
+        },
+        {
+          "note": "Caramel",
+          "votes": 5510
+        },
+        {
+          "note": "Vanilla",
+          "votes": 4778
+        }
+      ]
+    },
+    {
+      "name": "Moonlight",
+      "house": "Ariana Grande",
+      "rating": "dislike",
+      "source": "Fragrantica 'main notes according to your votes' and tier lists (user-pasted page)",
+      "notes": {
+        "top": [
+          "Plum",
+          "Black Currant"
+        ],
+        "middle": [
+          "Marshmallow",
+          "Peony"
+        ],
+        "base": [
+          "Vanilla",
+          "Sandalwood",
+          "Amber"
+        ]
+      },
+      "vote_counts_top_5": [
+        {
+          "note": "Marshmallow",
+          "votes": 1040
+        },
+        {
+          "note": "Plum",
+          "votes": 941
+        },
+        {
+          "note": "Vanilla",
+          "votes": 632
+        },
+        {
+          "note": "Peony",
+          "votes": 622
+        },
+        {
+          "note": "Black Currant",
+          "votes": 617
+        }
+      ]
+    },
+    {
+      "name": "Thank U, Next",
+      "house": "Ariana Grande",
+      "rating": "dislike",
+      "source": "Fragrantica 'main notes according to your votes' and tier lists (user-pasted page)",
+      "notes": {
+        "top": [
+          "Raspberry",
+          "Pear"
+        ],
+        "middle": [
+          "Coconut",
+          "Pink Rose"
+        ],
+        "base": []
+      },
+      "vote_counts_top_5": [
+        {
+          "note": "Macarons",
+          "votes": 1807
+        },
+        {
+          "note": "Coconut",
+          "votes": 1800
+        },
+        {
+          "note": "Raspberry",
+          "votes": 966
+        },
+        {
+          "note": "Pear",
+          "votes": 677
+        },
+        {
+          "note": "Musk",
+          "votes": 637
+        }
+      ]
+    },
+    {
+      "name": "My Way",
+      "house": "Giorgio Armani",
+      "rating": "dislike",
+      "source": "Fragrantica 'main notes according to your votes' and tier lists (user-pasted page)",
+      "notes": {
+        "top": [
+          "Orange Blossom",
+          "Bergamot"
+        ],
+        "middle": [
+          "Tuberose",
+          "Indian Jasmine"
+        ],
+        "base": [
+          "Madagascar Vanilla",
+          "White Musk",
+          "Virginian Cedar"
+        ]
+      },
+      "vote_counts_top_5": [
+        {
+          "note": "Tuberose",
+          "votes": 2334
+        },
+        {
+          "note": "Orange Blossom",
+          "votes": 1725
+        },
+        {
+          "note": "Indian Jasmine",
+          "votes": 1668
+        },
+        {
+          "note": "Bergamot",
+          "votes": 1254
+        },
+        {
+          "note": "Madagascar Vanilla",
+          "votes": 1059
+        }
+      ]
+    }
+  ]
+}
