@@ -78,7 +78,8 @@ if (typeof document !== 'undefined') {
   function py(v) { return SIZE - PAD - v * (SIZE - 2 * PAD); }
 
   fetch('perfumes.json').then(function (r) { return r.json(); }).then(function (data) {
-    var points = data.perfumes.map(place);
+    var ratedCount = data.perfumes.length;
+    var points = data.perfumes.concat(data.unrated || []).map(place);
     var lovedC = centre(points.filter(isLoved));
     var dislikedC = centre(points.filter(isDisliked));
     var check = leaveOneOut(points);
@@ -116,10 +117,11 @@ if (typeof document !== 'undefined') {
 
     var dots = points.map(function (p, i) {
       var cx = px(p.x), cy = py(p.y);
+      var unrated = !isLoved(p) && !isDisliked(p);
       var fill = isLoved(p) ? '#111111' : 'none';
-      var stroke = isDisliked(p) ? '#b00020' : '#111111';
+      var stroke = isDisliked(p) ? '#b00020' : (unrated ? '#aaaaaa' : '#111111');
       return '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.8"/>' +
-        '<text x="' + (cx + 10) + '" y="' + labelY[i] + '" font-size="10" font-family="monospace" fill="#111111">' + p.name + '</text>';
+        '<text x="' + (cx + 10) + '" y="' + labelY[i] + '" font-size="10" font-family="monospace" fill="' + (unrated ? '#888888' : '#111111') + '">' + p.name + '</text>';
     }).join('');
 
     var centres = '';
@@ -130,7 +132,7 @@ if (typeof document !== 'undefined') {
       grid + quads + axes + dots + centres + '</svg>';
 
     var summary = 'Leave-one-out check: ' + check.correct + ' of ' + check.tested +
-      " rated perfumes land nearest their own group's centre. With " + points.length +
+      " rated perfumes land nearest their own group's centre. With " + ratedCount +
       ' perfumes, this is a small sample and only shows how the notes split, not a prediction.';
 
     document.getElementById('chart').innerHTML = svg;
