@@ -61,11 +61,15 @@ The item vectors and tags in `data.json` are **hand-curated feature values**, sc
 
 ## Possible Applications (Not Benchmarked)
 
-The filter-then-rank pattern could apply to other search problems where some results must be excluded for safety or policy reasons. The two demo catalogs are the only data this project has been run on. The following are design ideas, not tested or benchmarked results:
+The same filter-then-rank pattern could support internal tools where some records must be excluded for policy reasons before ranking. The demo catalogs are the only data this project has been run on, and the workflows below are design ideas, not tested results.
 
-* **Allergen-Aware Product Discovery:** Filtering out products with listed allergens before ranking by preference.
-* **Compliance-Gated Catalog Search:** Excluding items that fail a safety or regulatory rule before ranking.
-* **Access-Controlled Retrieval:** Restricting candidates to a user's permitted tier before similarity scoring.
+| Department | Workflow | Hard Exclusion Filter (`tags`) | Similarity Axes (`x, y`) |
+| :--- | :--- | :--- | :--- |
+| **HR & Recruiting** | Candidate-to-role matcher | Excludes candidates missing work authorization, expired certifications, or location mismatches | **X:** Solo specialist ↔ Cross-team lead<br>**Y:** Execution-focused ↔ Strategy-focused |
+| **Legal & Compliance** | Clause and policy retriever | Excludes expired templates, invalid jurisdictions, or restricted access tiers | **X:** Standard boilerplate ↔ Custom terms<br>**Y:** Conservative ↔ Flexible |
+| **Support & Sales** | Ticket and account routing | Excludes agents at capacity, language mismatches, or missing tier clearance | **X:** Self-serve fix ↔ High-touch escalation<br>**Y:** Technical issue ↔ Account or billing |
+
+In a retrieval-augmented generation (RAG) setup, a deterministic filter like this could narrow a large record set to a few compliant matches before any language model sees them. This project does not include a language model or any RAG pipeline.
 
 ---
 
