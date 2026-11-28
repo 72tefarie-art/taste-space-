@@ -2,13 +2,15 @@
 
 **Live Demo:** [https://taste-space-rho.vercel.app](https://taste-space-rho.vercel.app)
 
-A zero-cold-start, neuro-symbolic recommendation and retrieval engine that separates **deterministic constraint guardrails** from **4D vector similarity ranking**. Demonstrated across two distinct domains—**01 Scent Chemist** (fragrance + lotion layering) and **02 Book Concierge** (hobby-to-pacing discovery)—powered by a single, shared mathematical core.
+> **In Plain English:** Taste-Space is a recommendation tool. You set two mood sliders, and it first removes anything you've ruled out (like a migraine trigger or a plot trope you dislike). Then it ranks the remaining perfumes or books by how closely they match your mood and plots them on a live map.
+
+A hybrid retrieval engine that combines **deterministic metadata pre-filtering** with **4D cosine similarity ranking**. It runs two demo catalogs—**01 Scent Chemist** (fragrance and lotion layering) and **02 Book Concierge** (hobby-to-pacing discovery)—on the same core code.
 
 ---
 
 ## Architecture & Retrieval Pipeline
 
-Most LLM-based recommenders rely on generative guesswork, frequently hallucinating catalog items or violating hard user exclusions (e.g., migraine triggers or dealbreaker tropes). **Taste-Space** enforces a strict, deterministic retrieval pipeline before any presentation occurs:
+Retrieval here is deterministic. Exclusions are applied as hard filters before any ranking happens, so an excluded item can never appear in the results. Ranking is a fixed mathematical function of the slider positions and each item's stored vector, so the same inputs always produce the same output.
 
 ```text
 [ User Sliders & Exclusions ]
@@ -43,21 +45,27 @@ $$cos (θ)=\frac{\mathbf{q}⋅\mathbf{v}}{∥ \mathbf{q}∥ ∥ \mathbf{v}∥ }$
 
 ---
 
-## Engineering Design Decisions
+## Data Provenance
 
-* **Zero-Cost Edge Execution (`$0.00` Runtime):** Item embeddings are pre-computed into static JSON payloads. All filtering, vector math, and SVG rendering execute client-side in milliseconds with zero backend infrastructure, API keys, or cold-start latency.
-* **Domain-Agnostic Core:** Swapping between fragrance chemistry and editorial book discovery requires zero changes to `engine.js`—only a schema-compliant JSON catalog (`data.json`).
-* **Zero-Dependency Stack:** Built in vanilla JavaScript (ES6+), HTML5/SVG, CSS3, and JSON for permanent maintainability and instant portability.
+The item vectors and tags in `data.json` are **hand-curated feature values**, scored and tagged in advance. They are not weights produced by training a neural network or language model, and the app makes no calls to any AI model at runtime.
 
 ---
 
-## Enterprise & B2B Applicability
+## Engineering Design Decisions
 
-While demonstrated on sensory fragrance pairing and editorial curation, this retrieval architecture generalizes directly to high-precision commercial search where semantic "vibe" matching must obey strict rules:
+* **Zero-Cost Client-Side Execution:** The catalog is a static JSON file. Filtering, vector math, and SVG rendering all run in the browser, with no backend, API keys, or server to maintain.
+* **Domain-Agnostic Core:** Switching between fragrance and book catalogs requires no changes to `engine.js`, only a catalog in the same JSON schema as `data.json`.
+* **Zero-Dependency Stack:** Vanilla JavaScript (ES6+), HTML5/SVG, CSS3, and JSON. No frameworks or libraries.
 
-* **Allergen & Contraindication-Safe CPG Discovery:** Filtering cosmetic actives or food allergens prior to preference ranking.
-* **Compliance-Gated B2B Catalog Search:** Enforcing safety, voltage, or regulatory exclusions before ranking industrial parts.
-* **Permission-Aware Enterprise RAG:** Isolating user access tiers at the retrieval layer before semantic similarity scoring.
+---
+
+## Possible Applications (Not Benchmarked)
+
+The filter-then-rank pattern could apply to other search problems where some results must be excluded for safety or policy reasons. The two demo catalogs are the only data this project has been run on. The following are design ideas, not tested or benchmarked results:
+
+* **Allergen-Aware Product Discovery:** Filtering out products with listed allergens before ranking by preference.
+* **Compliance-Gated Catalog Search:** Excluding items that fail a safety or regulatory rule before ranking.
+* **Access-Controlled Retrieval:** Restricting candidates to a user's permitted tier before similarity scoring.
 
 ---
 
@@ -68,7 +76,7 @@ taste-space/
 ├── index.html   # Swiss-lab console UI & inline 2D SVG quadrant
 ├── style.css    # Utilitarian hairline grid & monospace telemetry styling
 ├── engine.js    # Deterministic pre-filter, 4D cosine math & SVG renderer
-├── data.json    # Pre-computed vector catalogs & metadata guardrails
+├── data.json    # Hand-curated vector catalogs & metadata tags
 └── README.md    # Architecture & mathematical documentation
 ```
 
