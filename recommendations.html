@@ -210,68 +210,7 @@ function fams(str){
   return Object.keys(set);
 }
 function norm(s){ return s.toLowerCase().replace(/[^a-z0-9]/g,''); }
-var HAVE = [
-  {n:'Candied Lychee (The 7 Virtues)', s:'Lychee|Peony|Vanilla|Crystal Amber'},
-  {n:'Bright Crystal (Versace)', s:'Yuzu|Pomegranate|Ice|Peony|Lotus|Magnolia|Musk|Mahogany|Amber'},
-  {n:'Light Blue (D&G)', s:'Sicilian Lemon|Apple|Cedar|Bellflower|Bamboo|Jasmine|White Rose|Musk|Amber'},
-  {n:'Light Blue EDT (D&G)', s:'Sicilian Lemon|Granny Smith Apple|Cedar|Bellflower|Jasmine|Bamboo|Rose|Musk|Cedarwood|Amber'}
-];
-var HAD = [
-  {n:'Light Blue Eau Intense (D&G)', s:'Lemon|Granny Smith Apple|Jasmine|Marigold|Musk|Amberwood'},
-  {n:'Good Girl (Carolina Herrera)', s:'Almond|Coffee|Bergamot|Lemon|Tuberose|Jasmine Sambac|Orange Blossom|Bulgarian Rose|Orris|Tonka Bean|Cacao|Vanilla|Praline|Sandalwood|Musk|Amber|Cashmere Wood|Patchouli|Cinnamon|Cedar'},
-  {n:"L'Interdit Le Parfum (Givenchy)", s:'Pear|Bitter Almond|Apple|Tuberose|Mimosa|Jasmine|Benzoin|Myrrh|Opoponax|Patchouli|Vetiver'},
-  {n:'Explorer Extreme (Montblanc)', s:'Bergamot|Cardamom|Clary Sage|Patchouli|Ambrofix|Lavender|Leather|Woodsy Notes|Vetiver'},
-  {n:'Madison (Brooks Brothers)', s:'Raspberry|Pink Pepper|Peony|Mandarin Orange|Jasmine|Saffron|Rose|Amber|Leather|Vanille|Patchouli|Benzoin|Musk'},
-  {n:"Twilly d'Hermès Eau Poivrée (Hermès)", s:'Pink Pepper|Rose|Patchouli'}
-];
-var WANT = [
-{n:'Eden Sparkling Lychee | 39 (Kayali)', s:'Litchi|Black Currant|Red Apple|Italian Lemon|Violet|Rose|Jasmine Sambac|Sugar|Vanilla Absolute|Musk|Amber|Sandalwood|Cedar'},
-{n:'Cherry Punk (Room 1015)', s:'Cherry|Saffron|Sichuan Pepper|Violet|Mimosa|Jasmine|Leather|Tonka Bean|Patchouli'},
-{n:'Angel Eau Croisière 2020 (Mugler)', s:'Fig Nectar|Praline|Patchouli|Vanilla|Magnolia'},
-{n:'Angel Eau Croisière (Mugler)', s:'Mango|Praline|Grapefruit|Patchouli|Black Currant'},
-{n:'Angel Nova EDT (Mugler)', s:'Litchi|Bergamot|Rose|Magnolia|Musk|Virginia Cedar'},
-{n:'Angel Nova (Mugler)', s:'Raspberry|Litchi|Damask Rose|Benzoin'},
-{n:'Midnight Poison Elixir (Dior)', s:'Patchouli|Caramel|Rose|Vanilla|Amber'},
-{n:'Flowerbomb Midnight (Viktor&Rolf)', s:'Black Currant|Pomegranate|Night Blooming Jasmine|Peony|White Musk|Vanilla'},
-{n:'Amazing Grace (Philosophy)', s:'Bergamot|Grapefruit|Mandarin Orange|Freesia|Jasmine|Rose|Musk'},
-{n:'Grenade Pomegranate (Solinotes)', s:'Citrus|Pomegranate|Raspberry|Blackberry|Musk'},
-{n:'Fresh Cream Warm Cashmere (Philosophy)', s:'Vanilla|Cashmere Wood|Musk|Sandalwood|Coconut'},
-{n:'Sweet Tooth (Sabrina Carpenter)', s:'Marshmallow|Chocolate|Ginger|Bergamot|Madagascar Vanilla|Coconut Milk|Jasmine|Sugar|Musk|Cashmere Wood'},
-{n:'The Only One (Dolce&Gabbana)', s:'Violet|Orange|Bergamot|Coffee|Pear|Iris|Orange Blossom|Rose|Caramel|Vanilla|Patchouli'},
-{n:'Miss Madison (Brooks Brothers)', s:'Red Apple|Pink Grapefruit|Apricot Blossom|Hibiscus|Musk|Amber'},
-{n:'Mon Paris Intensément (YSL)', s:'Raspberry|Black Currant|Pear|Orange|Bergamot|May Rose|Bulgarian Rose|Peony|Datura|Freesia|Vanilla|Patchouli|White Musk|Benzoin|Cashmeran'},
-{n:'Eden Juicy Apple | 01 (Kayali)', s:'Red Apple|Litchi|Black Currant|Pink Grapefruit|Berries|Raspberry|Jasmine|May Rose|Sugar|Musk|Vanilla|Amber|Moss'},
-{n:'Eclaire (Lattafa)', s:'Caramel|Milk|Sugar|Honey|White Flowers|Vanilla|Praline|Musk'},
-{n:'Crystal Noir (Versace)', s:'Pepper|Ginger|Cardamom|Coconut|Gardenia|Orange Blossom|Peony|Sandalwood|Musk|Amber'},
-{n:'Pink Sugar Sensual (Aquolina)', s:'Tangerine|Black Currant|Bergamot|Tiare Flower|Jasmine|Orange Blossom|Sugar|Vanilla|Sandalwood'},
-{n:'Dark Purple (Montale)', s:'Plum|Orange|Rose|Berries|Patchouli|Geranium|Musk|Teak Wood|Amber'},
-{n:'Black Sugar (Aquolina)', s:'Vanilla|Leather|Oud|Incense|Raspberry|Myrrh|Sandalwood'},
-{n:'Hypnotic Poison (Dior)', s:'Licorice|Almond|Jasmine Sambac|Orange Blossom|Vanilla|Tonka Bean'},
-{n:'Jimmy Choo Blossom', s:'Raspberry|Berries|Citrus|Sweet Pea|Rose|White Musk|Sandalwood'},
-{n:'Decadence (Marc Jacobs)', s:'Plum|Saffron|Iris|Jasmine Sambac|Bulgarian Rose|Vetiver|Papyrus|Liquidambar'},
-{n:'Coach the Fragrance', s:'Pear|Pink Pepper|Turkish Rose|Gardenia|Suede|Musk|Cashmeran|Sandalwood'},
-{n:'Miss Dior Absolutely Blooming', s:'Raspberry|Black Currant|Pomegranate|Pink Pepper|May Rose|Peony|White Musk'},
-{n:'Tubéreuses Castane (Lancôme)', s:'Tuberose|Chestnut|Tonka Bean'},
-{n:'Tendre Madeleine (Les Senteurs Gourmandes)', s:'Vanilla Sugar|Mexican Vanilla|Orange|Bitter Almond|Wheat'},
-{n:'Good Girl Glitter Collector', s:'Almond|Coffee|Tuberose|Orris|Jasmine|Tonka Bean|Cacao|Vanilla|Sandalwood'},
-{n:'Good Girl Swarovski Collector', s:'Almond|Coffee|Tuberose|Jasmine|Orris|Cacao|Tonka Bean|Vanilla|Sandalwood'},
-{n:'Versace Pour Femme Dylan Blue', s:'Granny Smith Apple|Black Currant|Peach|Rose|Jasmine|Musk|Patchouli'},
-{n:'Coach Floral (Coach)', s:'Pineapple|Orange|Pink Pepper|Bergamot|Lemon|Gardenia|Tea Rose|Jasmine Sambac|Musk|Patchouli|Vanilla|Sandalwood'},
-{n:'Arabians Tonka (Montale)', s:'Saffron|Bergamot|Oud|Bulgarian Rose|Tonka Bean|Sugar Cane|Amber|White Musk|Moss'},
-{n:'Red Wood (DSQUARED²)', s:'Cranberry|Pink Pepper|Litchi|Rose|Magnolia|Cedar|Musk|Amber'},
-{n:'Good Girl Suprême', s:'Forest Fruits|Egyptian Jasmine|Tonka Bean|Tuberose|Vetiver'},
-{n:'Hypnotic Poison Collector Rubis', s:'Musk|Jasmine Sambac|Vanilla|Bitter Almond'},
-{n:'Cali Cool (So...?)', s:'Orange|Mango|Pineapple|Vanilla'},
-{n:'Coach Dreams Sunset', s:'Bergamot|Jasmine Sambac|Magnolia|Vanilla|Tonka Bean'},
-{n:'Coach Wild Rose', s:'Red Currant|Bergamot|Rose|Jasmine Sambac|Ambroxan|Tonka Bean|Moss'},
-{n:'Very Good Girl Glam', s:'Sour Cherry|Bitter Almond|Rose|Lily|Bourbon Vanilla|Vetiver'},
-{n:'Coach Love EDP', s:'Wild Strawberry|Red Rose|Cedarwood'},
-{n:'Cherry Punk Extrait de Parfum', s:'Cherry|Saffron|Sichuan Pepper|Violet|Jasmine|Mimosa|Black Leather|Tonka Bean|Patchouli'},
-{n:'Wejj (Caravana Luxury)', s:'Elderberry|Pineapple|Bergamot|Orange|Mango|Violet|Jasmine|Coconut|Oud|Vanilla Absolute|Musk'},
-{n:'Tiramisu (Theodoros Kalotinis)', s:'Espresso|Coffee|Cocoa|Vanilla|Sugar'},
-{n:'Good Girl Jasmine Absolute', s:'Black Currant|Mandarin|Jasmine|Bitter Almond|Toffee|Tonka Bean'},
-{n:'Ramune (Monogatari)', s:'Mint|Litchi'}
-];
+var HAVE = [], HAD = [], WANT = [], SEEN_ONLY = [];
 var DISCOVER = [
 {n:'Black Opium', h:'Yves Saint Laurent', s:'Pear|Pink Pepper|Orange Blossom|Jasmine|Coffee|Vanilla|Patchouli|Cedar'},
 {n:'La Vie Est Belle', h:'Lancôme', s:'Blackcurrant|Pear|Iris|Jasmine|Orange Blossom|Praline|Vanilla|Patchouli'},
@@ -318,8 +257,27 @@ var DISCOVER = [
 {n:'Sweet Like Candy', h:'Ariana Grande', s:'Vanilla|Caramel|Cotton Candy'},
 {n:'Cheirosa 62', h:'Sol de Janeiro', s:'Vanilla|Orange Blossom|Pistachio|Caramel'}
 ];
+function flattenNotes(x){
+  if (typeof x === 'string') return [x];
+  if (Array.isArray(x)) return x.reduce(function(a,v){ return a.concat(flattenNotes(v)); }, []);
+  if (x && typeof x === 'object') return Object.keys(x).reduce(function(a,k){ return a.concat(flattenNotes(x[k])); }, []);
+  return [];
+}
+fetch('perfumes.json').then(function(r){ return r.json(); }).then(function(data){
+  var all = (data.perfumes || []).concat(data.unrated || []);
+  all.forEach(function(p){
+    var entry = { n: p.name, h: p.house || undefined, s: flattenNotes(p.notes).join('|') };
+    var st = p.status, rt = p.rating;
+    if (st === 'want') WANT.push(entry);
+    else if (st === 'have' || rt === 'love' || rt === 'like') HAVE.push(entry);
+    else if (st === 'had' || st === 'test') HAD.push(entry);
+    else if (rt === 'dislike' || rt === 'hate') SEEN_ONLY.push(entry);
+  });
+  run();
+});
+function run(){
 var ownedNames = {};
-HAVE.concat(HAD).concat(WANT).forEach(function(p){ ownedNames[norm(p.n)] = true; });
+HAVE.concat(HAD).concat(WANT).concat(SEEN_ONLY).forEach(function(p){ ownedNames[norm(p.n)] = true; });
 var DISCOVER_FILTERED = DISCOVER.filter(function(p){
   return !ownedNames[norm(p.n)];
 });
@@ -482,6 +440,7 @@ computeExposure();
 robustnessCheck();
 
 renderAll(3);
+}
 </script>
 </body>
 </html>
