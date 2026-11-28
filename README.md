@@ -75,17 +75,31 @@ In a retrieval-augmented generation (RAG) setup, a deterministic filter like thi
 
 ## Repository Structure
 
-```text
 taste-space/
-├── index.html   # Swiss-lab console UI & inline 2D SVG quadrant
-├── style.css    # Utilitarian hairline grid & monospace telemetry styling
-├── engine.js    # Deterministic pre-filter, 4D cosine math & SVG renderer
-├── data.json    # Hand-curated vector catalogs & metadata tags
-└── README.md    # Architecture & mathematical documentation
-```
+├── index.html         # Swiss-lab console UI & inline 2D SVG quadrant
+├── style.css          # Utilitarian hairline grid & monospace telemetry styling
+├── engine.js          # Deterministic pre-filter, 4D cosine math & SVG renderer
+├── data.json          # Hand-curated vector catalogs & metadata tags
+├── perfumes.html      # Perfume note map (see below)
+├── perfumes.js        # Perfume map logic
+├── perfumes.json      # Perfume ratings and note data
+├── family.html        # Perfume family tree
+├── recommendations.html  # Want list and supply-pressure simulator
+├── eval/              # Draft test set and TF-IDF baseline
+└── README.md          # Architecture & mathematical documentation
 
----
-
-## Local Setup
+Local Setup
 
 No build step or package installation required. Serve the root directory with any static server (e.g., `npx serve .` or VS Code Live Server) so `fetch("data.json")` resolves cleanly.
+
+## Perfume Pages and Evaluation
+
+The repo also holds a perfume set built from personal ratings and Fragrantica note data:
+
+- `perfumes.html` / `perfumes.js`: a note map of loved, liked, and disliked perfumes, with a query point and a ranked table.
+- `family.html`: a hand-drawn family tree of the perfumes. The relationships are personal judgements, not facts.
+- `recommendations.html`: a want-list and discovery page with a supply-pressure simulator. Specific supply figures are not yet sourced.
+- `perfumes.json`: the perfume data (12 rated, 67 unrated).
+- `eval/`: a draft test set of 30 scent queries with suggested matches, and a TF-IDF baseline script (`eval/run_baseline.py`).
+
+**Current results (honest):** the note map does not separate loved from disliked perfumes better than always guessing the larger group (6 of 12 correct against 8 of 12). The TF-IDF baseline on the draft test set scores Precision@3 of 0.47 over 30 queries. The test labels were drafted from the same notes TF-IDF reads, so this number is likely inflated. Browser embeddings have not been run yet.
