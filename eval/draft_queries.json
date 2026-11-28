@@ -1,0 +1,372 @@
+{
+  "status": "DRAFT - not confirmed by the user; labels are based on listed notes, not on the user's judgement",
+  "method": "Precision@3 on the top 3 results; relevant = listed indices",
+  "items": [
+    "Candied Lychee",
+    "Grenade (Pomegranate)",
+    "Angel Eau Croisière",
+    "Flowerbomb Midnight",
+    "Good Girl Jasmine Absolute",
+    "Angel Iced Star",
+    "Lychee Rose",
+    "Tahiti Island Dream",
+    "Angel",
+    "Moonlight",
+    "Thank U, Next",
+    "My Way",
+    "Bright Crystal Versace",
+    "Light Blue Dolce&Gabbana",
+    "Light Blue Eau de Toilette Dolce&Gabbana",
+    "Light Blue Eau Intense Dolce&Gabbana",
+    "Good Girl Carolina Herrera",
+    "L’Interdit Le Parfum Givenchy",
+    "Explorer Extreme Montblanc for men",
+    "Madison Brooks Brothers",
+    "Twilly d'Hermès Eau Poivrée Eau de Parfum Hermès",
+    "Eden Sparkling Lychee 39 Eau de Parfum Kayali Fragrances",
+    "Cherry Punk Room 1015",
+    "Angel Eau Croisière 2020 Mugler",
+    "Angel Nova Eau de Toilette Mugler",
+    "Angel Nova Mugler",
+    "Midnight Poison Elixir Dior",
+    "Amazing Grace Philosophy",
+    "Fresh Cream Warm Cashmere Philosophy",
+    "Sweet Tooth Sabrina Carpenter",
+    "The Only One Dolce&Gabbana",
+    "Miss Madison Brooks Brothers",
+    "Mon Paris Intensement Yves Saint Laurent",
+    "Eden Juicy Apple 01 Eau De Parfum Kayali Fragrances",
+    "Eclaire Lattafa Perfumes",
+    "Crystal Noir Versace",
+    "Pink Sugar Sensual Aquolina",
+    "Dark Purple Montale",
+    "Black Sugar Aquolina",
+    "Hypnotic Poison Eau de Parfum Dior",
+    "Jimmy Choo Blossom Jimmy Choo",
+    "Decadence Marc Jacobs",
+    "Coach the Fragrance Coach",
+    "Miss Dior Absolutely Blooming Dior",
+    "Tubéreuses Castane Lancôme",
+    "Good Girl Glitter Collector Carolina Herrera",
+    "Good Girl Swarovski Collector Carolina Herrera",
+    "Versace Pour Femme Dylan Blue Versace",
+    "Coach Floral Eau The Parfum Coach",
+    "Arabians Tonka Montale",
+    "Red Wood DSQUARED²",
+    "Good Girl Suprême Carolina Herrera",
+    "Hypnotic Poison Collector Rubis Dior",
+    "Cali Cool So...?",
+    "Coach Dreams Sunset Coach",
+    "Coach Wild Rose Coach",
+    "Very Good Girl Glam Carolina Herrera",
+    "Coach Love Eau de Parfum Coach",
+    "Cherry Punk Extrait de Parfum Room 1015",
+    "Wejj Caravana Luxury",
+    "Tiramisu Theodoros Kalotinis",
+    "Ramune Monogatari",
+    "Trésor Midnight Rose",
+    "Trésor Midnight Rose La Coquette Limited Edition",
+    "Black Opium Nuit Blanche",
+    "Black Opium Extreme",
+    "Black Opium Gold Attraction Edition",
+    "Black Opium Le Parfum",
+    "Midnight Romance Ralph Lauren",
+    "Euphoria Bold Elixir Calvin Klein",
+    "Love Letter Athena Club",
+    "Super Pink Athena Club",
+    "Hello Daise",
+    "Lowkey Daise",
+    "Peachy Daise",
+    "Happy Daise",
+    "Oh So Daise",
+    "Bloom Daise",
+    "Body Fantasies Signature Vanilla"
+  ],
+  "queries": [
+    {
+      "query": "fresh citrus for daytime",
+      "relevant": [
+        "Light Blue Dolce&Gabbana",
+        "Light Blue Eau de Toilette Dolce&Gabbana",
+        "Light Blue Eau Intense Dolce&Gabbana",
+        "Explorer Extreme Montblanc for men",
+        "Amazing Grace Philosophy",
+        "Cali Cool So...?",
+        "Oh So Daise",
+        "Grenade (Pomegranate)"
+      ]
+    },
+    {
+      "query": "sweet gourmand vanilla",
+      "relevant": [
+        "Candied Lychee",
+        "Angel Eau Croisière",
+        "Angel Iced Star",
+        "Fresh Cream Warm Cashmere Philosophy",
+        "Sweet Tooth Sabrina Carpenter",
+        "Eclaire Lattafa Perfumes",
+        "Tiramisu Theodoros Kalotinis",
+        "Body Fantasies Signature Vanilla",
+        "Super Pink Athena Club"
+      ]
+    },
+    {
+      "query": "rose floral",
+      "relevant": [
+        "Lychee Rose",
+        "Angel Nova Mugler",
+        "Amazing Grace Philosophy",
+        "Very Good Girl Glam Carolina Herrera",
+        "Trésor Midnight Rose",
+        "Trésor Midnight Rose La Coquette Limited Edition",
+        "Lowkey Daise"
+      ]
+    },
+    {
+      "query": "white jasmine floral",
+      "relevant": [
+        "Good Girl Jasmine Absolute",
+        "Tahiti Island Dream",
+        "Good Girl Carolina Herrera",
+        "Pink Sugar Sensual Aquolina",
+        "Hypnotic Poison Eau de Parfum Dior",
+        "Coach Dreams Sunset Coach"
+      ]
+    },
+    {
+      "query": "woody cedar and sandalwood",
+      "relevant": [
+        "Explorer Extreme Montblanc for men",
+        "Madison Brooks Brothers",
+        "Fresh Cream Warm Cashmere Philosophy",
+        "Black Sugar Aquolina",
+        "Coach Love Eau de Parfum Coach",
+        "Oh So Daise"
+      ]
+    },
+    {
+      "query": "leather or suede",
+      "relevant": [
+        "Cherry Punk Room 1015",
+        "Black Sugar Aquolina",
+        "Coach the Fragrance Coach",
+        "Explorer Extreme Montblanc for men"
+      ]
+    },
+    {
+      "query": "tropical pineapple and coconut",
+      "relevant": [
+        "Angel Iced Star",
+        "Tahiti Island Dream",
+        "Coach Floral Eau The Parfum Coach",
+        "Cali Cool So...?",
+        "Wejj Caravana Luxury"
+      ]
+    },
+    {
+      "query": "cherry",
+      "relevant": [
+        "Cherry Punk Room 1015",
+        "Cherry Punk Extrait de Parfum Room 1015",
+        "Black Opium Extreme",
+        "Very Good Girl Glam Carolina Herrera"
+      ]
+    },
+    {
+      "query": "pomegranate and berries",
+      "relevant": [
+        "Grenade (Pomegranate)",
+        "Flowerbomb Midnight",
+        "Bright Crystal Versace",
+        "Miss Dior Absolutely Blooming Dior",
+        "Peachy Daise"
+      ]
+    },
+    {
+      "query": "coffee",
+      "relevant": [
+        "Good Girl Carolina Herrera",
+        "Tiramisu Theodoros Kalotinis",
+        "Black Opium Nuit Blanche",
+        "Black Opium Extreme",
+        "Black Opium Gold Attraction Edition",
+        "Black Opium Le Parfum"
+      ]
+    },
+    {
+      "query": "smoky incense or oud",
+      "relevant": [
+        "Black Sugar Aquolina",
+        "Arabians Tonka Montale",
+        "Euphoria Bold Elixir Calvin Klein"
+      ]
+    },
+    {
+      "query": "clean soft musk",
+      "relevant": [
+        "Fresh Cream Warm Cashmere Philosophy",
+        "Peachy Daise",
+        "Body Fantasies Signature Vanilla"
+      ]
+    },
+    {
+      "query": "green and aromatic",
+      "relevant": [
+        "Explorer Extreme Montblanc for men",
+        "Twilly d'Hermès Eau Poivrée Eau de Parfum Hermès",
+        "Black Opium Nuit Blanche"
+      ]
+    },
+    {
+      "query": "powdery vanilla amber",
+      "relevant": [
+        "Moonlight",
+        "Midnight Poison Elixir Dior",
+        "Eclaire Lattafa Perfumes",
+        "Super Pink Athena Club"
+      ]
+    },
+    {
+      "query": "honey or caramel",
+      "relevant": [
+        "Midnight Poison Elixir Dior",
+        "The Only One Dolce&Gabbana",
+        "Eclaire Lattafa Perfumes"
+      ]
+    },
+    {
+      "query": "spicy pepper",
+      "relevant": [
+        "Madison Brooks Brothers",
+        "Twilly d'Hermès Eau Poivrée Eau de Parfum Hermès",
+        "Crystal Noir Versace",
+        "Trésor Midnight Rose",
+        "Black Opium Nuit Blanche"
+      ]
+    },
+    {
+      "query": "warm heavy musk and amber",
+      "relevant": [
+        "Good Girl Carolina Herrera",
+        "Midnight Poison Elixir Dior",
+        "Mon Paris Intensement Yves Saint Laurent"
+      ]
+    },
+    {
+      "query": "bitter almond",
+      "relevant": [
+        "L’Interdit Le Parfum Givenchy",
+        "Hypnotic Poison Eau de Parfum Dior",
+        "Good Girl Glitter Collector Carolina Herrera",
+        "Very Good Girl Glam Carolina Herrera"
+      ]
+    },
+    {
+      "query": "tuberose",
+      "relevant": [
+        "L’Interdit Le Parfum Givenchy",
+        "Tubéreuses Castane Lancôme",
+        "Good Girl Glitter Collector Carolina Herrera",
+        "Love Letter Athena Club"
+      ]
+    },
+    {
+      "query": "peach or apricot",
+      "relevant": [
+        "Miss Madison Brooks Brothers",
+        "Versace Pour Femme Dylan Blue Versace",
+        "Love Letter Athena Club"
+      ]
+    },
+    {
+      "query": "lychee",
+      "relevant": [
+        "Candied Lychee",
+        "Lychee Rose",
+        "Eden Sparkling Lychee 39 Eau de Parfum Kayali Fragrances",
+        "Red Wood DSQUARED²",
+        "Ramune Monogatari"
+      ]
+    },
+    {
+      "query": "mint",
+      "relevant": [
+        "Ramune Monogatari",
+        "Hello Daise"
+      ]
+    },
+    {
+      "query": "lemon",
+      "relevant": [
+        "Light Blue Dolce&Gabbana",
+        "Light Blue Eau de Toilette Dolce&Gabbana",
+        "Coach Floral Eau The Parfum Coach",
+        "Love Letter Athena Club"
+      ]
+    },
+    {
+      "query": "orange blossom",
+      "relevant": [
+        "Good Girl Carolina Herrera",
+        "Crystal Noir Versace",
+        "Pink Sugar Sensual Aquolina",
+        "Black Opium Extreme"
+      ]
+    },
+    {
+      "query": "raspberry",
+      "relevant": [
+        "Grenade (Pomegranate)",
+        "Mon Paris Intensement Yves Saint Laurent",
+        "Jimmy Choo Blossom Jimmy Choo",
+        "Trésor Midnight Rose",
+        "Hello Daise"
+      ]
+    },
+    {
+      "query": "plum or grape",
+      "relevant": [
+        "Moonlight",
+        "Dark Purple Montale",
+        "Decadence Marc Jacobs",
+        "Happy Daise"
+      ]
+    },
+    {
+      "query": "apple",
+      "relevant": [
+        "Light Blue Dolce&Gabbana",
+        "Miss Madison Brooks Brothers",
+        "Eden Juicy Apple 01 Eau De Parfum Kayali Fragrances",
+        "Peachy Daise",
+        "Body Fantasies Signature Vanilla"
+      ]
+    },
+    {
+      "query": "light daytime floral",
+      "relevant": [
+        "Amazing Grace Philosophy",
+        "Coach Dreams Sunset Coach",
+        "Coach Wild Rose Coach",
+        "Oh So Daise"
+      ]
+    },
+    {
+      "query": "evening sensual vanilla",
+      "relevant": [
+        "Good Girl Carolina Herrera",
+        "Hypnotic Poison Collector Rubis Dior",
+        "Black Opium Le Parfum"
+      ]
+    },
+    {
+      "query": "sweet fruity pink",
+      "relevant": [
+        "Thank U, Next",
+        "Eden Sparkling Lychee 39 Eau de Parfum Kayali Fragrances",
+        "Mon Paris Intensement Yves Saint Laurent",
+        "Pink Sugar Sensual Aquolina"
+      ]
+    }
+  ]
+}
