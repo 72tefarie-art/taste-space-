@@ -14,13 +14,13 @@ Most LLM-based recommenders rely on generative guesswork, frequently hallucinati
 [ User Sliders & Exclusions ]
         │
         ▼
-1. Deterministic Metadata Pre-Filter   ──► Guarantees 0% leakage of excluded tags
+1. Deterministic Metadata Pre-Filter   ──► Removes candidates with excluded tags before scoring
         │
         ▼
 2. 4D Query Vector Construction        ──► Maps signed polarity + intensity bias
         │
         ▼
-3. Cosine Similarity Ranking (cos θ)   ──► Computes exact directional alignment
+3. Cosine Similarity Ranking (cos θ)   ──► Ranks candidates by directional similarity
         │
         ▼
 4. 2D Affine SVG Coordinate Projection ──► Real-time spatial explainability
