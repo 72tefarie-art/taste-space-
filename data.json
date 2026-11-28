@@ -3,39 +3,312 @@
     "config": {
       "xLabel": "X-AXIS: AIRY / CITRUS (-1.0) <-> RESINOUS / WOODY (+1.0)",
       "yLabel": "Y-AXIS: DAYLIGHT / CLEAN (-1.0) <-> NOCTURNAL / SKIN (+1.0)",
-      "quadrants": { "tl": "NOCTURNAL / AIRY", "tr": "NOCTURNAL / HEAVY", "bl": "DAYLIGHT / AIRY", "br": "DAYLIGHT / HEAVY" },
+      "quadrants": {
+        "tl": "NOCTURNAL / AIRY",
+        "tr": "NOCTURNAL / HEAVY",
+        "bl": "DAYLIGHT / AIRY",
+        "br": "DAYLIGHT / HEAVY"
+      },
       "exclusions": [
-        { "id": "ambroxan", "label": "Heavy Ambroxan (Migraine Trigger)" },
-        { "id": "white-floral", "label": "Indolic White Florals" },
-        { "id": "gourmand", "label": "Sweet Vanilla / Gourmand" }
+        {
+          "id": "ambroxan",
+          "label": "Heavy Ambroxan (Migraine Trigger)"
+        },
+        {
+          "id": "white-floral",
+          "label": "Indolic White Florals"
+        },
+        {
+          "id": "gourmand",
+          "label": "Sweet Vanilla / Gourmand"
+        }
       ]
     },
     "items": [
-      { "id": "f1", "title": "Diptyque Philosykos + Unscented Shea Base", "meta": "Green Fig Leaf / Cedar", "vector": [-0.65, -0.70, 0.72, 0.76], "tags": ["vegan", "migraine-safe"], "rationale": "Crisp green lactonic fig anchored by neutral shea to prevent sharp alcohol projection." },
-      { "id": "f2", "title": "Aesop Hwyl + Hinoki Body Balm", "meta": "Cypress / Smoked Moss / Frankincense", "vector": [0.75, 0.60, 0.80, 0.68], "tags": ["woody", "migraine-safe"], "rationale": "Dry temple smoke tempered by warm hinoki lipids for low-sillage evening wear." },
-      { "id": "f3", "title": "Byredo Blanche + Ceramide Lotion", "meta": "Aldehydes / White Rose / Neroli", "vector": [-0.80, -0.85, 0.84, 0.88], "tags": ["clean", "migraine-safe"], "rationale": "High-clarity soap-and-linen accord stabilized on fragrance-free ceramide cream." },
-      { "id": "f4", "title": "Le Labo Thé Noir 29 + Fig Oil", "meta": "Black Tea / Bay Leaf / Vetiver", "vector": [0.45, 0.80, 0.56, 0.84], "tags": ["nocturnal", "migraine-safe"], "rationale": "Tannic black tea and dry hay warmed on skin without synthetic amber-wood spikes." },
-      { "id": "f5", "title": "Maison Margiela Jazz Club + Vanilla Butter", "meta": "Rum / Tobacco Leaf / Vanilla Bean", "vector": [0.85, 0.75, 0.88, 0.80], "tags": ["gourmand", "boozy"], "rationale": "Dense resinous tobacco amplified by sweet vanilla lipids." },
-      { "id": "f6", "title": "Juliette Has a Gun Not a Perfume", "meta": "Pure Cetalox / Ambroxan", "vector": [-0.20, 0.40, 0.36, 0.52], "tags": ["ambroxan", "minimal"], "rationale": "Single-molecule synthetic ambergris; high trigeminal sharpness for sensitive noses." }
+      {
+        "id": "f1",
+        "title": "Diptyque Philosykos + Unscented Shea Base",
+        "meta": "Green Fig Leaf / Cedar",
+        "vector": [
+          -0.65,
+          -0.7,
+          0.72,
+          0.76
+        ],
+        "tags": [
+          "vegan",
+          "migraine-safe"
+        ],
+        "rationale": "Crisp green lactonic fig anchored by neutral shea to prevent sharp alcohol projection."
+      },
+      {
+        "id": "f2",
+        "title": "Aesop Hwyl + Hinoki Body Balm",
+        "meta": "Cypress / Smoked Moss / Frankincense",
+        "vector": [
+          0.75,
+          0.6,
+          0.8,
+          0.68
+        ],
+        "tags": [
+          "woody",
+          "migraine-safe"
+        ],
+        "rationale": "Dry temple smoke tempered by warm hinoki lipids for low-sillage evening wear."
+      },
+      {
+        "id": "f3",
+        "title": "Byredo Blanche + Ceramide Lotion",
+        "meta": "Aldehydes / White Rose / Neroli",
+        "vector": [
+          -0.8,
+          -0.85,
+          0.84,
+          0.88
+        ],
+        "tags": [
+          "clean",
+          "migraine-safe"
+        ],
+        "rationale": "High-clarity soap-and-linen accord stabilized on fragrance-free ceramide cream."
+      },
+      {
+        "id": "f4",
+        "title": "Le Labo Thé Noir 29 + Fig Oil",
+        "meta": "Black Tea / Bay Leaf / Vetiver",
+        "vector": [
+          0.45,
+          0.8,
+          0.56,
+          0.84
+        ],
+        "tags": [
+          "nocturnal",
+          "migraine-safe"
+        ],
+        "rationale": "Tannic black tea and dry hay warmed on skin without synthetic amber-wood spikes."
+      },
+      {
+        "id": "f5",
+        "title": "Maison Margiela Jazz Club + Vanilla Butter",
+        "meta": "Rum / Tobacco Leaf / Vanilla Bean",
+        "vector": [
+          0.85,
+          0.75,
+          0.88,
+          0.8
+        ],
+        "tags": [
+          "gourmand",
+          "boozy"
+        ],
+        "rationale": "Dense resinous tobacco amplified by sweet vanilla lipids."
+      },
+      {
+        "id": "f6",
+        "title": "Juliette Has a Gun Not a Perfume",
+        "meta": "Pure Cetalox / Ambroxan",
+        "vector": [
+          -0.2,
+          0.4,
+          0.36,
+          0.52
+        ],
+        "tags": [
+          "ambroxan",
+          "minimal"
+        ],
+        "rationale": "Single-molecule synthetic ambergris; high trigeminal sharpness for sensitive noses."
+      },
+      {
+        "id": "f7",
+        "title": "Diptyque Do Son + Neroli Body Oil",
+        "meta": "Tuberose / Orange Blossom / Jasmine",
+        "vector": [
+          -0.35,
+          0.55,
+          0.48,
+          0.64
+        ],
+        "tags": [
+          "white-floral",
+          "indolic"
+        ],
+        "rationale": "Creamy, humid tuberose and jasmine absolute with rich evening projection."
+      },
+      {
+        "id": "f8",
+        "title": "MFK Baccarat Rouge 540 + Sweet Almond",
+        "meta": "Saffron / Ethyl Maltol / Ambroxan",
+        "vector": [
+          0.3,
+          0.7,
+          0.44,
+          0.76
+        ],
+        "tags": [
+          "ambroxan",
+          "gourmand"
+        ],
+        "rationale": "High-dosage ambroxan and spun-sugar resin accord with dense room-filling sillage."
+      }
     ]
   },
   "books": {
     "config": {
       "xLabel": "X-AXIS: FAST / PLOT-DRIVEN (-1.0) <-> CONTEMPLATIVE / SLOW (+1.0)",
       "yLabel": "Y-AXIS: COZY / GROUNDED (-1.0) <-> CEREBRAL / SPECULATIVE (+1.0)",
-      "quadrants": { "tl": "CEREBRAL / FAST", "tr": "CEREBRAL / SLOW", "bl": "COZY / FAST", "br": "COZY / SLOW" },
+      "quadrants": {
+        "tl": "CEREBRAL / FAST",
+        "tr": "CEREBRAL / SLOW",
+        "bl": "COZY / FAST",
+        "br": "COZY / SLOW"
+      },
       "exclusions": [
-        { "id": "slow-burn-romance", "label": "Slow-Burn Romance Subplot" },
-        { "id": "grimdark", "label": "High Violence / Grimdark" },
-        { "id": "cliffhanger", "label": "Unresolved Series Cliffhanger" }
+        {
+          "id": "slow-burn-romance",
+          "label": "Slow-Burn Romance Subplot"
+        },
+        {
+          "id": "grimdark",
+          "label": "High Violence / Grimdark"
+        },
+        {
+          "id": "cliffhanger",
+          "label": "Unresolved Series Cliffhanger"
+        }
       ]
     },
     "items": [
-      { "id": "b1", "title": "Piranesi — Susanna Clarke", "meta": "Hobby Match: Solo Night Walks / Architecture", "vector": [0.65, 0.80, 0.72, 0.84], "tags": ["standalone", "atmospheric"], "rationale": "Labyrinthine tidal halls and journal-entry pacing suited for quiet late-night reading." },
-      { "id": "b2", "title": "Project Hail Mary — Andy Weir", "meta": "Hobby Match: Tinker / Puzzle Solving", "vector": [-0.85, 0.70, 0.88, 0.76], "tags": ["standalone", "hard-sci-fi"], "rationale": "Rapid engineering problem-solving loops with zero romantic distraction." },
-      { "id": "b3", "title": "Sweet Bean Paste — Durian Sukegawa", "meta": "Hobby Match: Baking / Tea Rituals", "vector": [0.70, -0.75, 0.76, 0.80], "tags": ["standalone", "slice-of-life"], "rationale": "Tactile, sensory focus on dorayaki craft and seasonal patience." },
-      { "id": "b4", "title": "Dark Matter — Blake Crouch", "meta": "Hobby Match: Late-Night Thrillers", "vector": [-0.90, 0.55, 0.92, 0.64], "tags": ["standalone", "high-pacing"], "rationale": "Propulsive multiverse momentum built for single-sitting weekend reading." },
-      { "id": "b5", "title": "A Gentleman in Moscow — Amor Towles", "meta": "Hobby Match: Chess / Vinyl Collecting", "vector": [0.80, -0.45, 0.84, 0.56], "tags": ["standalone", "historical"], "rationale": "Witty, unhurried interior life structured around etiquette, dining, and music." }
+      {
+        "id": "b1",
+        "title": "Piranesi — Susanna Clarke",
+        "meta": "Hobby Match: Solo Night Walks / Architecture",
+        "vector": [
+          0.65,
+          0.8,
+          0.72,
+          0.84
+        ],
+        "tags": [
+          "standalone",
+          "atmospheric"
+        ],
+        "rationale": "Labyrinthine tidal halls and journal-entry pacing suited for quiet late-night reading."
+      },
+      {
+        "id": "b2",
+        "title": "Project Hail Mary — Andy Weir",
+        "meta": "Hobby Match: Tinker / Puzzle Solving",
+        "vector": [
+          -0.85,
+          0.7,
+          0.88,
+          0.76
+        ],
+        "tags": [
+          "standalone",
+          "hard-sci-fi"
+        ],
+        "rationale": "Rapid engineering problem-solving loops with zero romantic distraction."
+      },
+      {
+        "id": "b3",
+        "title": "Sweet Bean Paste — Durian Sukegawa",
+        "meta": "Hobby Match: Baking / Tea Rituals",
+        "vector": [
+          0.7,
+          -0.75,
+          0.76,
+          0.8
+        ],
+        "tags": [
+          "standalone",
+          "slice-of-life"
+        ],
+        "rationale": "Tactile, sensory focus on dorayaki craft and seasonal patience."
+      },
+      {
+        "id": "b4",
+        "title": "Dark Matter — Blake Crouch",
+        "meta": "Hobby Match: Late-Night Thrillers",
+        "vector": [
+          -0.9,
+          0.55,
+          0.92,
+          0.64
+        ],
+        "tags": [
+          "standalone",
+          "high-pacing"
+        ],
+        "rationale": "Propulsive multiverse momentum built for single-sitting weekend reading."
+      },
+      {
+        "id": "b5",
+        "title": "A Gentleman in Moscow — Amor Towles",
+        "meta": "Hobby Match: Chess / Vinyl Collecting",
+        "vector": [
+          0.8,
+          -0.45,
+          0.84,
+          0.56
+        ],
+        "tags": [
+          "standalone",
+          "historical"
+        ],
+        "rationale": "Witty, unhurried interior life structured around etiquette, dining, and music."
+      },
+      {
+        "id": "b6",
+        "title": "The Poppy War — R.F. Kuang",
+        "meta": "Hobby Match: Military History / Strategy",
+        "vector": [
+          -0.6,
+          0.65,
+          0.68,
+          0.72
+        ],
+        "tags": [
+          "grimdark",
+          "historical"
+        ],
+        "rationale": "Unflinching shamanic warfare and geopolitical strategy with heavy battle sequences."
+      },
+      {
+        "id": "b7",
+        "title": "The Night Circus — Erin Morgenstern",
+        "meta": "Hobby Match: Botanical Illustration / Tea",
+        "vector": [
+          0.75,
+          0.25,
+          0.8,
+          0.4
+        ],
+        "tags": [
+          "slow-burn-romance",
+          "standalone"
+        ],
+        "rationale": "Lush sensory vignettes woven around a gradual, multi-year romantic duel."
+      },
+      {
+        "id": "b8",
+        "title": "The Fifth Season — N.K. Jemisin",
+        "meta": "Hobby Match: Geology / Deep Worldbuilding",
+        "vector": [
+          0.4,
+          0.85,
+          0.52,
+          0.88
+        ],
+        "tags": [
+          "cliffhanger",
+          "speculative"
+        ],
+        "rationale": "Seismic second-person worldbuilding that closes on an unresolved trilogy hook."
+      }
     ]
   }
 }
