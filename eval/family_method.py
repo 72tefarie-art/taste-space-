@@ -1,56 +1,27 @@
 import json, re, subprocess, math
 from collections import Counter
 
-# 1. Extract the family tree from family.html (the data constants only, not the drawing code).
-html = open('family.html').read()
-script = re.search(r'<script>(.*?)</script>', html, re.S).group(1)
-data_part = script[:script.index('const rows')]
-js = data_part + "\nconsole.log(JSON.stringify({GG,LB,OTHERS}));"
-tree = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
-
-# 2. Flatten into parent/child edges.
-nodes = []
-edges = []  # (parent_name, child_name)
-def walk(n, parent=None):
-    nodes.append(n['n'])
-    if parent: edges.append((parent, n['n']))
-    for k in n.get('k', []) or []:
-        walk(k, n['n'])
-for root in [tree['GG'], tree['LB']] + tree['OTHERS']:
-    walk(root)
-
-# 3. Match family names to perfumes.json names by word overlap.
+# 1-3. Read the family links straight from perfumes.json (single source of truth).
 d = json.load(open('perfumes.json'))
-json_names = [p['name'] for p in d['perfumes'] + d['unrated']]
-def words(s): return set(re.findall(r'[a-z0-9]+', s.lower().replace('&', ' ')))
-def best(fname):
-    fw = words(fname)
-    scored = [(len(fw & words(j)) / max(1, len(fw | words(j))), j) for j in json_names]
-    return max(scored)
-mapping, unmatched = {}, []
-for n in set(nodes):
-    score, j = best(n)
-    if score >= 0.35: mapping[n] = j
-    else: unmatched.append((n, round(score, 2)))
+allp = d['perfumes'] + d['unrated']
+json_names = [p['name'] for p in allp]
+mapping = {p['name']: p['name'] for p in allp if 'family' in p}
+parent_of = {n: p['family']['parent'] for p in allp if 'family' in p for n in [p['name']] if p['family'].get('parent')}
+children = {}
+for c, p in parent_of.items():
+    children.setdefault(p, []).append(c)
+unmatched = []
 
 # 4. Neighbours: parent, children, and siblings (same parent).
-children = {}
-parent_of = {}
-for p, c in edges:
-    children.setdefault(p, []).append(c)
-    parent_of[c] = p
-def neighbours(seed_json):
-    fam_nodes = [f for f, j in mapping.items() if j == seed_json]
+def neighbours(seed):
     out = []
-    for f in fam_nodes:
-        if f in parent_of:
-            out.append((1, parent_of[f]))
-            out += [(2, s) for s in children.get(parent_of[f], []) if s != f]
-        out += [(1, c) for c in children.get(f, [])]
+    if seed in parent_of:
+        out.append((1, parent_of[seed]))
+        out += [(2, s) for s in children.get(parent_of[seed], []) if s != seed]
+    out += [(1, c) for c in children.get(seed, [])]
     res = []
     for rank, f in sorted(out, key=lambda x: x[0]):
-        if f in mapping and mapping[f] != seed_json and mapping[f] not in res:
-            res.append(mapping[f])
+        if f not in res and f != seed: res.append(f)
     return res
 
 # 5. TF-IDF baseline on notes, same as before.
@@ -59,7 +30,6 @@ def flat(x):
     if isinstance(x, dict): return sum([flat(v) for v in x.values()], [])
     if isinstance(x, list): return sum([flat(v) for v in x], [])
     return []
-allp = d['perfumes'] + d['unrated']
 docs = {p['name']: re.findall(r'[a-z]+', ' '.join(flat(p.get('notes', {}))).lower()) for p in allp}
 N = len(docs); df = Counter()
 for t in docs.values(): df.update(set(t))

@@ -93,66 +93,21 @@
 <div id="c" style="position:relative"></div>
 </div>
 <div style="font-size:12px;color:var(--text-secondary);margin-top:12px;line-height:1.7">Pink: Good Girl side · Blue: Light Blue side · Gray: other houses. Left to right within each row runs oldest to youngest.</div>
-<script>
-const col={pink:"#D4537E",blue:"#378ADD",gray:"#888780"};
+<script>const col={pink:"#D4537E",blue:"#378ADD",gray:"#888780"};
 const LW=150,BW=136,BH=84,DY=150,ROWGAP=70;
-const GG={n:"Good Girl Carolina Herrera",r:"Grandma",c:"pink",k:[
- {n:"Good Girl Glitter Collector",r:"Half aunt · older · shares Grandma",c:"pink",k:[
-  {n:"Good Girl Jasmine Absolute",r:"Cousin",c:"pink"},
-  {n:"Tubéreuses Castane Lancôme",r:"Cousin",c:"gray"},
-  {n:"L'Interdit Le Parfum Givenchy",r:"Cousin",c:"gray"},
-  {n:"Eclaire Lattafa",r:"Cousin",c:"gray"},
-  {n:"Tendre Madeleine Les Senteurs Gourmandes",r:"Cousin",c:"gray"},
-  {n:"Black Sugar Aquolina",r:"Cousin",c:"gray"}]},
- {n:"Good Girl Suprême",r:"Mom",c:"pink",k:[
-  {n:"Candied Lychee",r:"Older sibling · eldest · full",c:"gray"},
-  {n:"Bright Crystal Versace",r:"Brother · middle · full",c:"gray"},
-  {n:"Pink Sugar Sensual (Aquolina)",r:"Younger sister · full",c:"gray"},
-  {n:"Eden Sparkling Lychee 39 Kayali",r:"Half sister · shares Mom",c:"gray"},
-  {n:"Coach The Fragrance",r:"Step-sister to Mom's other children · 2016",c:"gray",k:[
-   {n:"Coach Floral Eau The Parfum",r:"Step-niece · full sister to other flankers · 2018",c:"gray"},
-   {n:"Coach Dreams Sunset",r:"Step-niece · full sister to other flankers · 2021",c:"gray"},
-   {n:"Coach Wild Rose",r:"Step-niece · full sister to other flankers",c:"gray"},
-   {n:"Coach Love Eau de Parfum",r:"Step-niece · full sister to other flankers",c:"gray"}]}]},
- {n:"Good Girl Swarovski Collector",r:"Aunt · younger · full",c:"pink",k:[
-  {n:"Very Good Girl Glam",r:"Cousin",c:"pink"},
-  {n:"Sweet Tooth Sabrina Carpenter",r:"Cousin",c:"gray"},
-  {n:"Fresh Cream Warm Cashmere Philosophy",r:"Cousin",c:"gray"},
-  {n:"Tiramisu Theodoros Kalotinis",r:"Cousin",c:"gray"},
-  {n:"Cali Cool (So...?)",r:"Cousin",c:"gray"}]}]};
-const LB={n:"Light Blue Dolce&Gabbana",r:"Grandpa",c:"blue",k:[
- {n:"Twilly d'Hermès Eau Poivrée",r:"Aunt · older · Dad's sister",c:"gray"},
- {n:"Light Blue Eau de Toilette",r:"Dad · full",c:"blue",k:[
-  {n:"Madison Brooks Brothers",r:"Half brother · shares Dad",c:"gray",k:[{n:"Miss Madison Brooks Brothers",r:"Niece · Madison's child",c:"gray"}]}]},
- {n:"Light Blue Eau Intense Dolce&Gabbana",r:"Uncle · younger · Dad's brother",c:"blue",k:[
-  {n:"Versace Pour Femme Dylan Blue",r:"Cousin",c:"blue",k:[
-   {n:"Eden Juicy Apple 01 Kayali",r:"Fresh cousin",c:"blue"},
-   {n:"Crystal Noir Versace",r:"Cousin",c:"gray"},
-   {n:"Flowerbomb Midnight Viktor&Rolf",r:"Cousin",c:"gray"}]},
-  {n:"The Only One Dolce&Gabbana",r:"Cousin",c:"gray"},
-  {n:"Amazing Grace Philosophy",r:"Cousin",c:"gray"},
-  {n:"Grenade Solinotes",r:"Cousin",c:"gray"},
-  {n:"Hypnotic Poison Eau de Parfum Dior",r:"Aunt by marriage",c:"gray",k:[
-   {n:"Hypnotic Poison Collector Rubis Dior",r:"Cousin",c:"gray"},
-   {n:"Midnight Poison Elixir Dior",r:"Cousin",c:"gray"},
-   {n:"Miss Dior Absolutely Blooming",r:"Cousin",c:"gray"}]}]},
- {n:"Mon Paris Intensément Yves Saint Laurent",r:"Aunt · youngest · Dad's sister",c:"gray"},
- {n:"Explorer Extreme Montblanc",r:"Stepuncle · via Grandpa's remarriage",c:"gray"}
-]};
-const OTHERS=[
- {n:"Angel Eau Croisière 2020 Mugler",r:"2nd cousin",c:"gray",k:[
-  {n:"Angel Eau Croisière Mugler",r:"Full sister",c:"gray"},
-  {n:"Angel Nova Eau de Toilette Mugler",r:"Full sister",c:"gray"},
-  {n:"Angel Nova Mugler",r:"Full sister",c:"gray"}]},
- {n:"Dark Purple Montale",r:"Montale family",c:"gray",k:[{n:"Arabians Tonka Montale",r:"Cousin",c:"gray"}]},
- {n:"Cherry Punk Room 1015",r:"2nd cousin · twin sister",c:"gray"},
- {n:"Cherry Punk Extrait de Parfum Room 1015",r:"2nd cousin · twin sister",c:"gray"},
- {n:"Decadence Marc Jacobs",r:"Unplaced · relationship not defined",c:"gray"},
- {n:"Jimmy Choo Blossom",r:"Unplaced · relationship not defined",c:"gray"},
- {n:"Red Wood DSquared²",r:"Unplaced · relationship not defined",c:"gray"},
- {n:"Wejj Caravana",r:"Unplaced · relationship not defined",c:"gray"},
- {n:"Ramune Monogatari",r:"Unplaced · relationship not defined",c:"gray"}
-];
+fetch('perfumes.json').then(function(r){return r.json();}).then(function(data){
+  const items=(data.perfumes||[]).concat(data.unrated||[]).filter(function(p){return p.family;});
+  const nodes={};
+  items.forEach(function(p){ nodes[p.name]={n:p.name,r:p.family.label,c:p.family.color,k:[]}; });
+  const rowRoots={good:[],light:[],other:[]};
+  items.forEach(function(p){
+    const node=nodes[p.name];
+    if(p.family.parent && nodes[p.family.parent]) nodes[p.family.parent].k.push(node);
+    else rowRoots[p.family.row||'other'].push(node);
+  });
+  draw([rowRoots.good, rowRoots.light, rowRoots.other]);
+});
+function draw(rows){
 function layout(n,depth,cur){
  n.depth=depth;
  if(!n.k||!n.k.length){n.x=cur+LW/2;return cur+LW;}
@@ -162,7 +117,7 @@ function layout(n,depth,cur){
  return c;
 }
 function maxDepth(n){return n.k?1+Math.max(...n.k.map(maxDepth)):0;}
-const rows=[[GG],[LB],OTHERS];
+
 const C=document.getElementById('c');
 let y0=0,W=0;
 const boxes=[],lines=[];
@@ -191,4 +146,6 @@ rows.forEach(row=>{
 const H=y0;
 C.style.width=W+'px';C.style.height=H+'px';
 C.innerHTML='<svg width="'+W+'" height="'+H+'" style="position:absolute;left:0;top:0"><g fill="none" stroke="var(--border-strong)" stroke-width="1">'+lines.map(d=>'<path d="'+d+'"/>').join('')+'</g></svg>'+boxes.join('');
+
+}
 </script></div></body></html>

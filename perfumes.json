@@ -17,6 +17,11 @@
           "Vanilla",
           "Crystal Amber"
         ]
+      },
+      "family": {
+        "parent": "Good Girl Suprême Carolina Herrera",
+        "label": "Older sibling · eldest · full",
+        "color": "gray"
       }
     },
     {
@@ -36,6 +41,11 @@
         "base": [
           "Musk"
         ]
+      },
+      "family": {
+        "parent": "Light Blue Eau Intense Dolce&Gabbana",
+        "label": "Cousin",
+        "color": "gray"
       }
     },
     {
@@ -70,7 +80,12 @@
           }
         ]
       },
-      "_caveat": "The export lists a separate 'Angel Eau Croisière 2020' with different notes. These votes may not match either version; the page does not say which release it covers."
+      "_caveat": "The export lists a separate 'Angel Eau Croisière 2020' with different notes. These votes may not match either version; the page does not say which release it covers.",
+      "family": {
+        "parent": "Angel Eau Croisière 2020 Mugler",
+        "label": "Full sister",
+        "color": "gray"
+      }
     },
     {
       "name": "Flowerbomb Midnight",
@@ -90,6 +105,11 @@
           "White Musk",
           "Vanilla"
         ]
+      },
+      "family": {
+        "parent": "Versace Pour Femme Dylan Blue Versace",
+        "label": "Cousin",
+        "color": "gray"
       }
     },
     {
@@ -110,6 +130,11 @@
           "Toffee",
           "Tonka Bean"
         ]
+      },
+      "family": {
+        "parent": "Good Girl Glitter Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "pink"
       }
     },
     {
@@ -471,7 +496,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Suprême Carolina Herrera",
+        "label": "Brother · middle · full",
+        "color": "gray"
+      }
     },
     {
       "name": "Light Blue Dolce&Gabbana",
@@ -496,7 +526,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Grandpa",
+        "color": "blue",
+        "row": "light"
+      }
     },
     {
       "name": "Light Blue Eau de Toilette Dolce&Gabbana",
@@ -521,7 +557,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Dolce&Gabbana",
+        "label": "Dad · full",
+        "color": "blue"
+      }
     },
     {
       "name": "Light Blue Eau Intense Dolce&Gabbana",
@@ -543,7 +584,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Dolce&Gabbana",
+        "label": "Uncle · younger · Dad's brother",
+        "color": "blue"
+      }
     },
     {
       "name": "Good Girl Carolina Herrera",
@@ -578,7 +624,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Grandma",
+        "color": "pink",
+        "row": "good"
+      }
     },
     {
       "name": "L’Interdit Le Parfum Givenchy",
@@ -604,7 +656,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Glitter Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Explorer Extreme Montblanc for men",
@@ -628,7 +685,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Dolce&Gabbana",
+        "label": "Stepuncle · via Grandpa's remarriage",
+        "color": "gray"
+      }
     },
     {
       "name": "Madison Brooks Brothers",
@@ -656,7 +718,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Eau de Toilette Dolce&Gabbana",
+        "label": "Half brother · shares Dad",
+        "color": "gray"
+      }
     },
     {
       "name": "Twilly d'Hermès Eau Poivrée Eau de Parfum Hermès",
@@ -674,7 +741,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Dolce&Gabbana",
+        "label": "Aunt · older · Dad's sister",
+        "color": "gray"
+      }
     },
     {
       "name": "Eden Sparkling Lychee 39 Eau de Parfum Kayali Fragrances",
@@ -702,7 +774,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Suprême Carolina Herrera",
+        "label": "Half sister · shares Mom",
+        "color": "gray"
+      }
     },
     {
       "name": "Cherry Punk Room 1015",
@@ -726,7 +803,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "2nd cousin · twin sister",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Angel Eau Croisière 2020 Mugler",
@@ -742,7 +825,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "2nd cousin",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Angel Nova Eau de Toilette Mugler",
@@ -763,7 +852,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Angel Eau Croisière 2020 Mugler",
+        "label": "Full sister",
+        "color": "gray"
+      }
     },
     {
       "name": "Angel Nova Mugler",
@@ -783,7 +877,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Angel Eau Croisière 2020 Mugler",
+        "label": "Full sister",
+        "color": "gray"
+      }
     },
     {
       "name": "Midnight Poison Elixir Dior",
@@ -799,7 +898,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Hypnotic Poison Eau de Parfum Dior",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Amazing Grace Philosophy",
@@ -821,7 +925,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Eau Intense Dolce&Gabbana",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Fresh Cream Warm Cashmere Philosophy",
@@ -837,7 +946,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Swarovski Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Sweet Tooth Sabrina Carpenter",
@@ -863,7 +977,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Swarovski Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "The Only One Dolce&Gabbana",
@@ -889,7 +1008,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Eau Intense Dolce&Gabbana",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Miss Madison Brooks Brothers",
@@ -910,7 +1034,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Madison Brooks Brothers",
+        "label": "Niece · Madison's child",
+        "color": "gray"
+      }
     },
     {
       "name": "Mon Paris Intensement Yves Saint Laurent",
@@ -940,7 +1069,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Dolce&Gabbana",
+        "label": "Aunt · youngest · Dad's sister",
+        "color": "gray"
+      }
     },
     {
       "name": "Eden Juicy Apple 01 Eau De Parfum Kayali Fragrances",
@@ -968,7 +1102,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Versace Pour Femme Dylan Blue Versace",
+        "label": "Fresh cousin",
+        "color": "blue"
+      }
     },
     {
       "name": "Eclaire Lattafa Perfumes",
@@ -991,7 +1130,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Glitter Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Crystal Noir Versace",
@@ -1016,7 +1160,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Versace Pour Femme Dylan Blue Versace",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Pink Sugar Sensual Aquolina",
@@ -1040,7 +1189,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Suprême Carolina Herrera",
+        "label": "Younger sister · full",
+        "color": "gray"
+      }
     },
     {
       "name": "Dark Purple Montale",
@@ -1064,7 +1218,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Montale family",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Black Sugar Aquolina",
@@ -1082,7 +1242,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Glitter Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Hypnotic Poison Eau de Parfum Dior",
@@ -1103,7 +1268,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Eau Intense Dolce&Gabbana",
+        "label": "Aunt by marriage",
+        "color": "gray"
+      }
     },
     {
       "name": "Jimmy Choo Blossom Jimmy Choo",
@@ -1125,7 +1295,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Unplaced · relationship not defined",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Decadence Marc Jacobs",
@@ -1149,7 +1325,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Unplaced · relationship not defined",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Coach the Fragrance Coach",
@@ -1174,7 +1356,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Suprême Carolina Herrera",
+        "label": "Step-sister to Mom's other children · 2016",
+        "color": "gray"
+      }
     },
     {
       "name": "Miss Dior Absolutely Blooming Dior",
@@ -1196,7 +1383,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Hypnotic Poison Eau de Parfum Dior",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Tubéreuses Castane Lancôme",
@@ -1218,7 +1410,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Glitter Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Good Girl Glitter Collector Carolina Herrera",
@@ -1242,7 +1439,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Carolina Herrera",
+        "label": "Half aunt · older · shares Grandma",
+        "color": "pink"
+      }
     },
     {
       "name": "Good Girl Swarovski Collector Carolina Herrera",
@@ -1266,7 +1468,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Carolina Herrera",
+        "label": "Aunt · younger · full",
+        "color": "pink"
+      }
     },
     {
       "name": "Versace Pour Femme Dylan Blue Versace",
@@ -1295,7 +1502,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Light Blue Eau Intense Dolce&Gabbana",
+        "label": "Cousin",
+        "color": "blue"
+      }
     },
     {
       "name": "Coach Floral Eau The Parfum Coach",
@@ -1324,7 +1536,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Coach the Fragrance Coach",
+        "label": "Step-niece · full sister to other flankers · 2018",
+        "color": "gray"
+      }
     },
     {
       "name": "Arabians Tonka Montale",
@@ -1348,7 +1565,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Dark Purple Montale",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Red Wood DSQUARED²",
@@ -1371,7 +1593,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Unplaced · relationship not defined",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Good Girl Suprême Carolina Herrera",
@@ -1391,7 +1619,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Carolina Herrera",
+        "label": "Mom",
+        "color": "pink"
+      }
     },
     {
       "name": "Hypnotic Poison Collector Rubis Dior",
@@ -1408,7 +1641,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Hypnotic Poison Eau de Parfum Dior",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Cali Cool So...?",
@@ -1430,7 +1668,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Swarovski Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Coach Dreams Sunset Coach",
@@ -1451,7 +1694,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Coach the Fragrance Coach",
+        "label": "Step-niece · full sister to other flankers · 2021",
+        "color": "gray"
+      }
     },
     {
       "name": "Coach Wild Rose Coach",
@@ -1473,7 +1721,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Coach the Fragrance Coach",
+        "label": "Step-niece · full sister to other flankers",
+        "color": "gray"
+      }
     },
     {
       "name": "Very Good Girl Glam Carolina Herrera",
@@ -1494,7 +1747,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Swarovski Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "pink"
+      }
     },
     {
       "name": "Coach Love Eau de Parfum Coach",
@@ -1512,7 +1770,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Coach the Fragrance Coach",
+        "label": "Step-niece · full sister to other flankers",
+        "color": "gray"
+      }
     },
     {
       "name": "Cherry Punk Extrait de Parfum Room 1015",
@@ -1536,7 +1799,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "2nd cousin · twin sister",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Wejj Caravana Luxury",
@@ -1573,7 +1842,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Unplaced · relationship not defined",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Tiramisu Theodoros Kalotinis",
@@ -1592,7 +1867,12 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": "Good Girl Swarovski Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     },
     {
       "name": "Ramune Monogatari",
@@ -1607,7 +1887,13 @@
       },
       "rating": "unrated",
       "house": "",
-      "source": "owner's tracker export (uploaded list); no rating yet"
+      "source": "owner's tracker export (uploaded list); no rating yet",
+      "family": {
+        "parent": null,
+        "label": "Unplaced · relationship not defined",
+        "color": "gray",
+        "row": "other"
+      }
     },
     {
       "name": "Trésor Midnight Rose",
@@ -1952,6 +2238,19 @@
         ]
       },
       "_caveat": "Only the heart was found, from one review site."
+    },
+    {
+      "name": "Tendre Madeleine Les Senteurs Gourmandes",
+      "house": "Les Senteurs Gourmandes",
+      "rating": "unrated",
+      "status": "unrated",
+      "source": "family tree (no notes collected yet)",
+      "notes": {},
+      "family": {
+        "parent": "Good Girl Glitter Collector Carolina Herrera",
+        "label": "Cousin",
+        "color": "gray"
+      }
     }
   ]
 }
